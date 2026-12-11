@@ -9,8 +9,8 @@
   "name":"objDemo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Demo",
-    "path":"folders/Demo.yy",
+    "name":"Core",
+    "path":"folders/Demo/Core.yy",
   },
   "parentObjectId":null,
   "persistent":false,

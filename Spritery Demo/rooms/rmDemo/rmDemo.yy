@@ -17,8 +17,8 @@
   ],
   "name":"rmDemo",
   "parent":{
-    "name":"Demo",
-    "path":"folders/Demo.yy",
+    "name":"Core",
+    "path":"folders/Demo/Core.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

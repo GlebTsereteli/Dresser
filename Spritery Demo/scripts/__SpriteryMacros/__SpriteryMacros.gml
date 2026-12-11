@@ -7,3 +7,21 @@
 #macro __SPRITERY_NAME "Spritery"
 
 #endregion
+#region Internal
+
+#macro __SPRITERY_SYSTEM static __system = __SpriterySystem();
+
+#macro __SPRITERY_CATCH_BUILT \
+if (__built) { \
+	if (SPRITERY_LOG_ENABLED) { \
+		__SpriteryLog($"{__messagePrefix}: Already built"); \
+	} \
+	return self; \
+}
+
+#macro __SPRITERY_CATCH_UNBUILT \
+if (not __built) { \
+	__Error("Called before .Build()."); \
+}
+
+#endregion
