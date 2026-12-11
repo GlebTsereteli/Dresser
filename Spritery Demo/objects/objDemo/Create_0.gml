@@ -1,10 +1,13 @@
+EVENT_METHODS;
 
-SpriteryFormat(function(_entity, _state) {
-	return $"spr{_entity}{_state}";
-});
+demos = [
+	new Demo("Platformer", rmPlatformer),
+	new Demo("Top-Down 4dir", rmTopDown4),
+	new Demo("Top-Down 8dir", rmTopDown8),
+];
+index = 0;
 
-sprites = new Spritery("PlatformerPlayer")
-.States(["Idle", "Run", "Jump", "Fall"])
-.Build();
+#macro DEMO global.demo
+DEMO = undefined;
 
-show_message(json_stringify(sprites.GetAll(), true));
+Change(0);

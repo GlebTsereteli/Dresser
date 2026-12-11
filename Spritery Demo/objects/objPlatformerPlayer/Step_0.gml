@@ -1,0 +1,3 @@
+
+fsm.Update();
+MoveCollide();

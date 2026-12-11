@@ -1,14 +1,6 @@
 // feather ignore all
 
-function Spritery(_entity) constructor {
-	static States = function(_states) {
-		__SPRITERY_CATCH_BUILT;
-		
-		__states = array_unique(_states);
-		
-		return self;
-	};
-	
+function Spritery(_entity, _states) constructor {
 	static Build = function() {
 		__SPRITERY_CATCH_BUILT;
 		
@@ -40,7 +32,7 @@ function Spritery(_entity) constructor {
 	
 	/*@ignore*/ __entity = _entity;
 	/*@ignore*/ __messagePrefix = $"Spritery(\"{_entity}\")";
-	/*@ignore*/ __states = [];
+	/*@ignore*/ __states = array_unique(_states);
 	/*@ignore*/ __sprites = {};
 	/*@ignore*/ __built = false;
 	
