@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"__SpriteryUtility",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"__SpriteryUtility",
+  "parent":{
+    "name":"(System)",
+    "path":"folders/Spritery/(System).yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

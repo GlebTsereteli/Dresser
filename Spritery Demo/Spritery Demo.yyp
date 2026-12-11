@@ -1,0 +1,45 @@
+{
+  "$GMProject":"v1",
+  "%Name":"Spritery Demo",
+  "AudioGroups":[
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+  "configs":{
+    "children":[],
+    "name":"Default",
+  },
+  "defaultScriptType":1,
+  "Folders":[
+    {"$GMFolder":"","%Name":"Demo","folderPath":"folders/Demo.yy","name":"Demo","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Spritery","folderPath":"folders/Spritery.yy","name":"Spritery","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"(System)","folderPath":"folders/Spritery/(System).yy","name":"(System)","resourceType":"GMFolder","resourceVersion":"2.0",},
+  ],
+  "ForcedPrefabProjectReferences":[],
+  "IncludedFiles":[],
+  "isEcma":false,
+  "LibraryEmitters":[],
+  "MetaData":{
+    "IDEVersion":"2026.1.1.34",
+  },
+  "name":"Spritery Demo",
+  "resources":[
+    {"id":{"name":"README","path":"notes/README/README.yy",},},
+    {"id":{"name":"Spritery Info","path":"notes/Spritery Info/Spritery Info.yy",},},
+    {"id":{"name":"objDemo","path":"objects/objDemo/objDemo.yy",},},
+    {"id":{"name":"rmDemo","path":"rooms/rmDemo/rmDemo.yy",},},
+    {"id":{"name":"__SpriteryInit","path":"scripts/__SpriteryInit/__SpriteryInit.yy",},},
+    {"id":{"name":"__SpriteryMacros","path":"scripts/__SpriteryMacros/__SpriteryMacros.yy",},},
+    {"id":{"name":"__SpriteryUtility","path":"scripts/__SpriteryUtility/__SpriteryUtility.yy",},},
+    {"id":{"name":"Spritery","path":"scripts/Spritery/Spritery.yy",},},
+    {"id":{"name":"SpriteryConfig","path":"scripts/SpriteryConfig/SpriteryConfig.yy",},},
+  ],
+  "resourceType":"GMProject",
+  "resourceVersion":"2.0",
+  "RoomOrderNodes":[
+    {"roomId":{"name":"rmDemo","path":"rooms/rmDemo/rmDemo.yy",},},
+  ],
+  "templateType":"game",
+  "TextureGroups":[
+    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+}
