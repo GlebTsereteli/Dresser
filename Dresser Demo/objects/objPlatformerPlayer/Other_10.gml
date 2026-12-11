@@ -66,6 +66,50 @@ TriggerWallJump = function() {
 	
 	return true;
 };
+TriggerLedgeGrab = function() {
+	static _FindLedge = function() {
+		static _walls = ds_list_create();
+		
+		var _offsetY = y - bbox_top;
+		var _climbX = bbox_right + 1 - bbox_left;
+		
+		var _handY = bbox_top;
+		
+		ds_list_clear(_walls);
+		var _n = instance_place_list(x + facing * ledge.reach, y + speedY, collider, _walls, true);
+		
+		for (var _i = 0; _i < _n; _i++) {
+			var _ledgeY = _walls[| _i].bbox_top;
+			if ((_ledgeY <= _handY) or (_ledgeY > _handY + speedY)) continue;
+			
+			var _hangX = x;
+			var _hangY = _ledgeY + _offsetY;
+			repeat (ledge.reach) {
+				if (place_meeting(_hangX + facing, _hangY, collider)) break;
+				_hangX += facing;
+			}
+			if (place_meeting(_hangX, _hangY, collider)) continue;
+			if (place_meeting(_hangX + facing * _climbX, _ledgeY, collider)) continue;
+			
+			ledge.x = _hangX;
+			ledge.y = _ledgeY;
+			
+			return true;
+		}
+		
+		return false;
+	};
+	
+	if (speedY < 0) return false;
+	if (GetMoveInput() == -facing) return false;
+	if (IsDropHeld()) return false;
+	
+	if (not _FindLedge()) return false;
+	
+	fsm.Change(STATE_LEDGE_HANG);
+	
+	return true;
+};
 TriggerFall = function() {
 	if (IsGrounded()) return false;
 	
@@ -86,20 +130,29 @@ IsMoveHeld = function() {
 	return (GetMoveInput() != 0);
 };
 IsJumpHeld = function() {
-	return (keyboard_check(vk_space) or keyboard_check(ord("W")));
+	return (keyboard_check(keys.jump) or keyboard_check(keys.up));
 };
 IsJumpBuffered = function() {
 	return (jump.buffer.timer > 0);
 };
 IsJumpPressed = function() {
-	return (keyboard_check_pressed(vk_space) or keyboard_check_pressed(ord("W")));
+	return (keyboard_check_pressed(keys.jump) or keyboard_check_pressed(keys.up));
+};
+IsDropHeld = function() {
+	return keyboard_check(keys.down);
+};
+IsDropPressed = function() {
+	return keyboard_check_pressed(keys.down);
 };
 IsGrounded = function() {
 	return place_meeting(x, y + 1, collider);
 };
 
 GetMoveInput = function() {
-	return (keyboard_check(ord("D")) - keyboard_check(ord("A")));
+	return (keyboard_check(keys.right) - keyboard_check(keys.left));
+};
+GetMovePressed = function() {
+	return (keyboard_check_pressed(keys.right) - keyboard_check_pressed(keys.left));
 };
 GetMoveState = function() {
 	return (IsMoveHeld() ? STATE_RUN : STATE_IDLE);

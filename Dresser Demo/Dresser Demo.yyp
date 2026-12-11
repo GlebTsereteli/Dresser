@@ -57,6 +57,8 @@
     {"id":{"name":"sprPlatformerPlayerIdle","path":"sprites/sprPlatformerPlayerIdle/sprPlatformerPlayerIdle.yy",},},
     {"id":{"name":"sprPlatformerPlayerJump","path":"sprites/sprPlatformerPlayerJump/sprPlatformerPlayerJump.yy",},},
     {"id":{"name":"sprPlatformerPlayerJumpFall","path":"sprites/sprPlatformerPlayerJumpFall/sprPlatformerPlayerJumpFall.yy",},},
+    {"id":{"name":"sprPlatformerPlayerLedgeClimb","path":"sprites/sprPlatformerPlayerLedgeClimb/sprPlatformerPlayerLedgeClimb.yy",},},
+    {"id":{"name":"sprPlatformerPlayerLedgeHang","path":"sprites/sprPlatformerPlayerLedgeHang/sprPlatformerPlayerLedgeHang.yy",},},
     {"id":{"name":"sprPlatformerPlayerRun","path":"sprites/sprPlatformerPlayerRun/sprPlatformerPlayerRun.yy",},},
     {"id":{"name":"sprPlatformerPlayerWallJump","path":"sprites/sprPlatformerPlayerWallJump/sprPlatformerPlayerWallJump.yy",},},
     {"id":{"name":"sprPlatformerPlayerWallSlide","path":"sprites/sprPlatformerPlayerWallSlide/sprPlatformerPlayerWallSlide.yy",},},

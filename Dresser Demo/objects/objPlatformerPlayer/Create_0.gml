@@ -1,6 +1,16 @@
 EVENT_METHODS;
 EVENT_FSM;
 
+keys = {
+	left: ord("A"),
+	right: ord("D"),
+	up: ord("W"),
+	down: ord("S"),
+	jump: vk_space,
+};
+sprites = new Dresser("PlatformerPlayer", fsm.GetNames()).Build();
+collider = objPlatformerWall;
+
 runSpeed = 3;
 jump = {
 	speed: 6,
@@ -21,15 +31,16 @@ wall = {
 		speedY: 5,
 	},
 };
+ledge = {
+	reach: 4,
+	x: 0,
+	y: 0,
+};
 grav = 0.25;
 maxFallSpeed = 6;
 
 speedX = 0;
 speedY = 0;
 facing = 1;
-
-collider = objPlatformerWall;
-
-sprites = new Dresser("PlatformerPlayer", fsm.GetNames()).Build();
 
 fsm.Change(STATE_IDLE);
