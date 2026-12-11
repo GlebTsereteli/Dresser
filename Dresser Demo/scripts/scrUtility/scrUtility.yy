@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrUtility",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrUtility",
+  "parent":{
+    "name":"Core",
+    "path":"folders/Demo/Core.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

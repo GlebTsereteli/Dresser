@@ -1,8 +1,26 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-moveSpeed = 2;
-jumpSpeed = 6;
+runSpeed = 3;
+jump = {
+	speed: 6,
+	cutSpeed: 2,
+	buffer: {
+		frames: 10,
+		timer: 0,
+	},
+};
+coyote = {
+	frames: 10,
+	timer: 0,
+};
+wall = {
+	slideSpeed: 1,
+	jump: {
+		speedX: 3,
+		speedY: 5,
+	},
+};
 grav = 0.25;
 maxFallSpeed = 6;
 
@@ -10,6 +28,8 @@ speedX = 0;
 speedY = 0;
 facing = 1;
 
+collider = objPlatformerWall;
+
 sprites = new Dresser("PlatformerPlayer", fsm.GetNames()).Build();
 
-fsm.Change(PLATFORMER_STATE_IDLE);
+fsm.Change(STATE_IDLE);
