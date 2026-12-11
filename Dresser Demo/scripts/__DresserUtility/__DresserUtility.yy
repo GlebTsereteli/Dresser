@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"__DresserUtility",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"__DresserUtility",
+  "parent":{
+    "name":"(System)",
+    "path":"folders/Dresser/(System).yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
