@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"Dresser",
   "parent":{
-    "name":"Dresser",
-    "path":"folders/Dresser.yy",
+    "name":"Classes",
+    "path":"folders/Dresser/Classes.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

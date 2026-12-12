@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Dresser4Dir",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Dresser4Dir",
+  "parent":{
+    "name":"Classes",
+    "path":"folders/Dresser/Classes.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
