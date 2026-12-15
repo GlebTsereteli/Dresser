@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrTDShadow",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrTDShadow",
+  "parent":{
+    "name":"Core",
+    "path":"folders/Demo/Core.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

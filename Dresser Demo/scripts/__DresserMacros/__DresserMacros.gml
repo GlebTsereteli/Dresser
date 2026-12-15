@@ -9,8 +9,6 @@
 #endregion
 #region Internal
 
-#macro __DRESSER_SYSTEM static __system = __DresserSystem();
-
 #macro __DRESSER_CATCH_BUILT \
 if (__built) { \
 	if (DRESSER_LOG_ENABLED) { \
@@ -22,6 +20,25 @@ if (__built) { \
 #macro __DRESSER_CATCH_UNBUILT \
 if (not __built) { \
 	__Error("Called before .Build()."); \
+}
+
+#macro __DRESSER_FIND_SPRITE \
+var _sprite = undefined; \
+var _type = asset_get_type(_name); \
+if (_type == asset_unknown) { \
+	array_push(_errors, $"{_label}: \"{_name}\" not found."); \
+} \
+else if (_type != asset_sprite) { \
+	array_push(_errors, $"{_label}: \"{_name}\" is not a sprite."); \
+} \
+else { \
+	_sprite = asset_get_index(_name); \
+}
+
+#macro __DRESSER_REPORT_ERRORS \
+var _errorsN = array_length(_errors); \
+if (_errorsN > 0) { \
+	__Error($"{_errorsN} sprite issue{(_errorsN > 1) ? "s" : ""}:\n- " + string_join_ext("\n- ", _errors)); \
 }
 
 #endregion

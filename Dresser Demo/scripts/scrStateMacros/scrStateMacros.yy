@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrStateMacros",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrStateMacros",
+  "parent":{
+    "name":"Core",
+    "path":"folders/Demo/Core.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

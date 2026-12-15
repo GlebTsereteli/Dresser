@@ -1,9 +1,9 @@
 EVENT_METHODS;
 
 demos = [
-	new Demo("Platformer", rmPlatformer),
-	new Demo("Top-Down 4dir", rmTopDown4),
-	new Demo("Top-Down 8dir", rmTopDown8),
+	new Demo("Platformer", rmPlat),
+	new Demo("Top-Down 4dir", rmTD4),
+	new Demo("Top-Down 8dir", rmTD8),
 ];
 index = 0;
 

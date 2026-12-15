@@ -18,7 +18,7 @@ function StateMachine() constructor {
 		return self;
 	};
 	
-	static Change = function(_name) {
+	static Set = function(_name) {
 		if (state != undefined) {
 			state.Leave();
 		}
@@ -36,7 +36,7 @@ function StateMachine() constructor {
 		}
 	};
 	
-	static GetCurrent = function() {
+	static Get = function() {
 		return (is_undefined(state) ? undefined : state.name);
 	};
 	static GetNames = function() {
