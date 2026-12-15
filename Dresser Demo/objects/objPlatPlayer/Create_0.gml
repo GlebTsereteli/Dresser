@@ -8,8 +8,10 @@ keys = {
 	down: ord("S"),
 	jump: vk_space,
 };
-sprites = new Dresser("PlatPlayer", fsm.GetNames()).Build();
 collider = objPlatWall;
+
+// @DRESSER: Resolves sprPlatPlayer<State> sprites for every state, e.g. sprPlatPlayerRun
+sprites = new Dresser("PlatPlayer", fsm.GetNames()).Build();
 
 runSpeed = 3;
 grav = 0.25;

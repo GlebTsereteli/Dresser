@@ -2,7 +2,9 @@
 
 fsm = new StateMachine();
 fsm.Enter(function() {
+	// @DRESSER: Get the sprite for the current state
 	sprite_index = sprites.Get(fsm.Get());
+	
 	image_index = 0;
 	image_speed = 1;
 });

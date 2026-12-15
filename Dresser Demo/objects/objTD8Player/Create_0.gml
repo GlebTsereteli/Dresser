@@ -7,8 +7,10 @@ keys = {
 	up: ord("W"),
 	down: ord("S"),
 };
-sprites = new Dresser8Dir("TD8Player", fsm.GetNames()).Build();
 collider = objTD8Wall;
+
+// @DRESSER: 8-directional definition. Resolves sprTD8Player<State><Dir> sprites for every state + direction combination, e.g. sprTD8PlayerRunNE
+sprites = new Dresser8Dir("TD8Player", fsm.GetNames()).Build();
 
 walkSpeed = 4.5;
 

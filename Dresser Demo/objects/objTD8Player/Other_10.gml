@@ -17,6 +17,7 @@ Stop = function() {
 	speedY = 0;
 };
 UpdateSprite = function() {
+	// @DRESSER: Get the sprite for the current state and direction by passing the angle
 	sprite_index = sprites.GetFromAngle(fsm.Get(), angle);
 };
 UpdateMoveState = function() {
