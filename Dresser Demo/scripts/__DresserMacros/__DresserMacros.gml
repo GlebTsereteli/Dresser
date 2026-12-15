@@ -3,7 +3,7 @@
 #region Info
 
 #macro __DRESSER_VERSION "v1.0.0" // major.minor.patch
-#macro __DRESSER_DATE "202X.XX.XX" // year.month.day
+#macro __DRESSER_DATE "2026.12.20" // year.month.day
 #macro __DRESSER_NAME "Dresser"
 
 #endregion

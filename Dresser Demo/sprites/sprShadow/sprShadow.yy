@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Core",
-    "path":"folders/Demo/Core.yy",
+    "name":"Visuals",
+    "path":"folders/Demo/Core/Visuals.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

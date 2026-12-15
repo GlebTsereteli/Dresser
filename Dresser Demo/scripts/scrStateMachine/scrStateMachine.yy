@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scrStateMachine",
   "parent":{
-    "name":"Core",
-    "path":"folders/Demo/Core.yy",
+    "name":"State Machine",
+    "path":"folders/Demo/Core/State Machine.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

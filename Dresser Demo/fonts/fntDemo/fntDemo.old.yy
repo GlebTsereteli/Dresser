@@ -527,8 +527,8 @@
   "maintainGms1Font":false,
   "name":"fntDemo",
   "parent":{
-    "name":"Dresser Demo",
-    "path":"Dresser Demo.yyp",
+    "name":"Art",
+    "path":"folders/Demo/Core/Art.yy",
   },
   "pointRounding":0,
   "ranges":[

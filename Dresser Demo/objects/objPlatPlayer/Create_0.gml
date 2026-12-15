@@ -1,15 +1,6 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-keys = {
-	left: ord("A"),
-	right: ord("D"),
-	up: ord("W"),
-	down: ord("S"),
-	jump: vk_space,
-};
-collider = objPlatWall;
-
 // @DRESSER: Resolves sprPlatPlayer<State> sprites for every state, e.g. sprPlatPlayerRun
 sprites = new Dresser("PlatPlayer", fsm.GetNames()).Build();
 

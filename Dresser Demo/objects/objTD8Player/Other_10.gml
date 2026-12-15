@@ -2,8 +2,8 @@
 
 // Actions
 UpdateInput = function() {
-	inputX = keyboard_check(keys.right) - keyboard_check(keys.left);
-	inputY = keyboard_check(keys.down) - keyboard_check(keys.up);
+	inputX = keyboard_check(KEYS.right) - keyboard_check(KEYS.left);
+	inputY = keyboard_check(KEYS.down) - keyboard_check(KEYS.up);
 };
 Move = function(_speed) {
 	if (not IsMoveHeld()) return Stop();

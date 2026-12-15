@@ -1,15 +1,6 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-keys = {
-	left: ord("A"),
-	right: ord("D"),
-	up: ord("W"),
-	down: ord("S"),
-	attack: vk_space,
-};
-collider = objTD4Wall;
-
 // @DRESSER: 4-directional definition. Resolves sprTD4Player<State><Dir> sprites for every state + direction combination, e.g. sprTD4PlayerRunLeft
 sprites = new Dresser4Dir("TD4Player", fsm.GetNames()).Build();
 

@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Wall",
-    "path":"folders/Demo/Examples/03. Top-Down 8dir/Wall.yy",
+    "name":"Graphics",
+    "path":"folders/Demo/Examples/03. Top-Down 8dir/Graphics.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

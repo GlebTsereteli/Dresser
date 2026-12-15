@@ -2,7 +2,7 @@
 
 // Actions
 UpdateInput = function() {
-	inputX = keyboard_check(keys.right) - keyboard_check(keys.left);
+	inputX = keyboard_check(KEYS.right) - keyboard_check(KEYS.left);
 };
 MoveX = function(_speed = runSpeed) {
 	speedX = inputX * _speed;
@@ -24,16 +24,16 @@ ApplyGravity = function(_maxSpeed = maxFallSpeed) {
 	speedY = min(speedY + grav, _maxSpeed);
 };
 MoveCollide = function() {
-	if (place_meeting(x + speedX, y, collider)) {
-		while (not place_meeting(x + sign(speedX), y, collider)) {
+	if (place_meeting(x + speedX, y, COLLIDER)) {
+		while (not place_meeting(x + sign(speedX), y, COLLIDER)) {
 			x += sign(speedX);
 		}
 		speedX = 0;
 	}
 	x += speedX;
 	
-	if (place_meeting(x, y + speedY, collider)) {
-		while (not place_meeting(x, y + sign(speedY), collider)) {
+	if (place_meeting(x, y + speedY, COLLIDER)) {
+		while (not place_meeting(x, y + sign(speedY), COLLIDER)) {
 			y += sign(speedY);
 		}
 		speedY = 0;
@@ -76,7 +76,7 @@ TriggerLedgeGrab = function() {
 		var _climbX = bbox_right + 1 - bbox_left;
 		
 		ds_list_clear(_walls);
-		var _n = instance_place_list(x + facing * ledge.reach, y + speedY, collider, _walls, true);
+		var _n = instance_place_list(x + facing * ledge.reach, y + speedY, COLLIDER, _walls, true);
 		
 		for (var _i = 0; _i < _n; _i++) {
 			var _ledgeY = _walls[| _i].bbox_top;
@@ -85,11 +85,11 @@ TriggerLedgeGrab = function() {
 			var _hangX = x;
 			var _hangY = _ledgeY + _offsetY;
 			repeat (ledge.reach) {
-				if (place_meeting(_hangX + facing, _hangY, collider)) break;
+				if (place_meeting(_hangX + facing, _hangY, COLLIDER)) break;
 				_hangX += facing;
 			}
-			if (place_meeting(_hangX, _hangY, collider)) continue;
-			if (place_meeting(_hangX + facing * _climbX, _ledgeY, collider)) continue;
+			if (place_meeting(_hangX, _hangY, COLLIDER)) continue;
+			if (place_meeting(_hangX + facing * _climbX, _ledgeY, COLLIDER)) continue;
 			
 			ledge.x = _hangX;
 			ledge.y = _ledgeY;
@@ -130,33 +130,33 @@ IsMoveHeld = function() {
 	return (inputX != 0);
 };
 IsJumpHeld = function() {
-	return (keyboard_check(keys.jump) or keyboard_check(keys.up));
+	return (keyboard_check(KEYS.jump) or keyboard_check(KEYS.up));
 };
 IsJumpBuffered = function() {
 	return (jump.buffer.timer > 0);
 };
 IsJumpPressed = function() {
-	return (keyboard_check_pressed(keys.jump) or keyboard_check_pressed(keys.up));
+	return (keyboard_check_pressed(KEYS.jump) or keyboard_check_pressed(KEYS.up));
 };
 IsDropHeld = function() {
-	return keyboard_check(keys.down);
+	return keyboard_check(KEYS.down);
 };
 IsDropPressed = function() {
-	return keyboard_check_pressed(keys.down);
+	return keyboard_check_pressed(KEYS.down);
 };
 IsGrounded = function() {
-	return place_meeting(x, y + 1, collider);
+	return place_meeting(x, y + 1, COLLIDER);
 };
 
 GetMovePressed = function() {
-	return (keyboard_check_pressed(keys.right) - keyboard_check_pressed(keys.left));
+	return (keyboard_check_pressed(KEYS.right) - keyboard_check_pressed(KEYS.left));
 };
 GetMoveState = function() {
 	return (IsMoveHeld() ? STATE_RUN : STATE_IDLE);
 };
 GetWallDir = function() {
 	static _Check = function(_x) {
-		return (position_meeting(_x, bbox_top, collider) and position_meeting(_x, bbox_bottom, collider));
+		return (position_meeting(_x, bbox_top, COLLIDER) and position_meeting(_x, bbox_bottom, COLLIDER));
 	};
 	
 	if (_Check(bbox_right + 1)) return 1;

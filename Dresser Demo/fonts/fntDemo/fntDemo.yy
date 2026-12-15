@@ -527,8 +527,8 @@
   "maintainGms1Font":false,
   "name":"fntDemo",
   "parent":{
-    "name":"Core",
-    "path":"folders/Demo/Core.yy",
+    "name":"Visuals",
+    "path":"folders/Demo/Core/Visuals.yy",
   },
   "pointRounding":0,
   "ranges":[

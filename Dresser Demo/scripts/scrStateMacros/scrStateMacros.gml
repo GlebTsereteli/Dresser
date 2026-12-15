@@ -18,3 +18,11 @@
 
 // Top-Down 8dir
 #macro STATE_WALK "Walk"
+
+// Top-Down Shooter
+#macro STATE_MOVE "Move"
+#macro STATE_SHOOT "Shoot"
+#macro STATE_RELOAD "Reload"
+#macro STATE_MELEE "Melee"
+#macro STATE_STRAFE_LEFT "StrafeLeft"
+#macro STATE_STRAFE_RIGHT "StrafeRight"

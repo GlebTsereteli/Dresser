@@ -2,8 +2,8 @@
 
 // Actions
 UpdateInput = function() {
-	inputX = keyboard_check(keys.right) - keyboard_check(keys.left);
-	inputY = keyboard_check(keys.down) - keyboard_check(keys.up);
+	inputX = keyboard_check(KEYS.right) - keyboard_check(KEYS.left);
+	inputY = keyboard_check(KEYS.down) - keyboard_check(KEYS.up);
 };
 Move = function() {
 	if (not IsMoveHeld()) return Stop();
@@ -58,5 +58,5 @@ IsMoveHeld = function() {
 	return ((inputX != 0) or (inputY != 0));
 };
 IsAttackPressed = function() {
-	return keyboard_check_pressed(keys.attack);
+	return keyboard_check_pressed(KEYS.attack);
 };

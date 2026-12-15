@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"02. Top-Down 4dir",
-    "path":"folders/Demo/Examples/02. Top-Down 4dir.yy",
+    "name":"Graphics",
+    "path":"folders/Demo/Examples/02. Top-Down 4dir/Graphics.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

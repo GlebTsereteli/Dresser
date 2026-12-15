@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scrUtility",
   "parent":{
-    "name":"Core",
-    "path":"folders/Demo/Core.yy",
+    "name":"Scripts",
+    "path":"folders/Demo/Core/Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

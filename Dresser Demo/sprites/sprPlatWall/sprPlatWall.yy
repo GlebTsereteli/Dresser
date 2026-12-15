@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Wall",
-    "path":"folders/Demo/Examples/01. Platformer/Wall.yy",
+    "name":"01. Platformer",
+    "path":"folders/Demo/Examples/01. Platformer.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
