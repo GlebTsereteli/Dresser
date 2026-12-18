@@ -1,23 +1,7 @@
 // feather ignore all
 
 /// @ignore
-function __DresserDir(_class, _entity, _states, _dirs) : __Dresser(_class, _entity, _states) constructor {
-	static Get = function(_state, _dir) {
-		__DRESSER_CATCH_UNBUILT;
-		
-		var _sprites = __sprites[$ _state];
-		return (is_undefined(_sprites) ? undefined : _sprites[_dir]);
-	};
-	
-	static GetFromAngle = function(_state, _angle) {
-		var _dir = round(_angle * __dirs / 360) mod __dirs;
-		if (_dir < 0) {
-			_dir += __dirs;
-		}
-		
-		return Get(_state, _dir);
-	};
-	
+function __DresserDir(_entity, _states, _dirs) : __Dresser(_entity, _states) constructor {
 	#region __private
 	
 	/*@ignore*/ __dirs = _dirs;

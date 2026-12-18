@@ -37,7 +37,7 @@ function StateMachine() constructor {
 	};
 	
 	static Get = function() {
-		return (is_undefined(state) ? undefined : state.name);
+		return ((state == undefined) ? undefined : state.name);
 	};
 	static GetNames = function() {
 		return variable_clone(names);

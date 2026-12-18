@@ -1,7 +1,7 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-// @DRESSER: 4-directional definition. Resolves sprTD4Player<State><Dir> sprites for every state + direction combination, e.g. sprTD4PlayerRunLeft
+// @DRESSER: 4-directional definition. Resolves sprTD4Player<State><Dir> sprites for every state + direction combination, e.g. sprTD4Player<Run><Left>
 sprites = new Dresser4Dir("TD4Player", fsm.GetNames()).Build();
 
 runSpeed = 2;

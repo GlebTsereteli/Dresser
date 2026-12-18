@@ -1,7 +1,7 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-// @DRESSER: Resolves sprTDSPlayer<State> sprites, e.g. sprTDSPlayerReload. No directions: the sprite is drawn rotated to the aim angle
+// @DRESSER: Resolves sprTDSPlayer<State> sprites, e.g. sprTDSPlayer<Reload>. No directions: the sprite is drawn rotated to the aim angle
 sprites = new Dresser("TDSPlayer", fsm.GetNames()).Build();
 
 moveSpeed = 9;

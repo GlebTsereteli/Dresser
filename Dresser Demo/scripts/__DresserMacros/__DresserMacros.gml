@@ -7,12 +7,24 @@
 #macro __DRESSER_NAME "Dresser"
 
 #endregion
-#region Internal
+#region Setup
+
+#macro __DRESSER_SETUP \
+static _funcName = string_replace(_GMFUNCTION_, "gml_Script_", "") + "()";
+
+#macro __DRESSER_SETUP_FORMAT \
+__DRESSER_SETUP; \
+if (not is_callable(_callback)) { \
+	__DresserError($"{_funcName}: Expected a function, got {_callback}."); \
+}
+
+#endregion
+#region Catch
 
 #macro __DRESSER_CATCH_BUILT \
 if (__built) { \
 	if (DRESSER_LOG_ENABLED) { \
-		__DresserLog($"{__messagePrefix}: Already built"); \
+		__DresserLog($"{__GetMessagePrefix()}: Already built"); \
 	} \
 	return self; \
 }
@@ -21,6 +33,40 @@ if (__built) { \
 if (not __built) { \
 	__Error("Called before .Build()."); \
 }
+
+#endregion
+#region Shared
+
+#macro __DRESSER_BUILD \
+__DRESSER_CATCH_BUILT; \
+__Parse(); \
+__built = true; \
+if (DRESSER_LOG_ENABLED) { \
+	__DresserLog($"{__GetMessagePrefix()}: Built {struct_names_count(__sprites)} states: {__states}"); \
+} \
+return self;
+
+#macro __DRESSER_GET_ALL \
+__DRESSER_CATCH_UNBUILT; \
+return variable_clone(__sprites);
+
+#endregion
+#region Directional
+
+#macro __DRESSER_DIR_GET \
+__DRESSER_CATCH_UNBUILT; \
+var _sprites = __sprites[$ _state]; \
+return ((_sprites == undefined) ? undefined : _sprites[_dir]);
+
+#macro __DRESSER_DIR_GET_FROM_ANGLE \
+var _dir = round(_angle * __dirs / 360) mod __dirs; \
+if (_dir < 0) { \
+	_dir += __dirs; \
+} \
+return Get(_state, _dir);
+
+#endregion
+#region Misc
 
 #macro __DRESSER_FIND_SPRITE \
 var _sprite = undefined; \

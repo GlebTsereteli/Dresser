@@ -6,7 +6,6 @@ UpdateInput = function() {
 	inputY = keyboard_check(KEYS.down) - keyboard_check(KEYS.up);
 };
 UpdateAim = function() {
-	// Turn a bit further so the barrel points at the cursor
 	var _dist = max(point_distance(x, y, mouse_x, mouse_y), gun.muzzleX);
 	aim = point_direction(x, y, mouse_x, mouse_y) + darcsin(gun.muzzleY / _dist);
 };
@@ -66,10 +65,10 @@ IsMovingBackward = function() {
 	return (IsMoveHeld() and (abs(GetMoveDiff()) >= 135));
 };
 IsShootPressed = function() {
-	return mouse_check_button_pressed(KEYS.shoot);
+	return mouse_check_button_pressed(KEYS.attack1);
 };
 IsMeleePressed = function() {
-	return mouse_check_button_pressed(KEYS.melee);
+	return mouse_check_button_pressed(KEYS.attack2);
 };
 IsReloadPressed = function() {
 	return keyboard_check_pressed(KEYS.reload);

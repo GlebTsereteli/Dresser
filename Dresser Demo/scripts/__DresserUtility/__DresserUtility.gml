@@ -13,15 +13,6 @@ function __DresserSystem() {
 }
 
 /// @ignore
-function __DresserValidateFormat(_callback, _caller) {
-	if (not is_callable(_callback)) {
-		__DresserError($"{_caller}: Expected a function, got {_callback}.");
-	}
-	
-	return _callback;
-}
-
-/// @ignore
 function __DresserValidateDirNames(_names, _count, _caller) {
 	var _valid = (is_array(_names) and (array_length(_names) == _count) and (array_length(array_unique(_names)) == _count));
 	if (not _valid) {

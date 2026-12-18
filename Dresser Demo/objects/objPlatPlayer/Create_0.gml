@@ -1,7 +1,7 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-// @DRESSER: Resolves sprPlatPlayer<State> sprites for every state, e.g. sprPlatPlayerRun
+// @DRESSER: Resolves sprPlatPlayer<State> sprites for every state, e.g. sprPlatPlayer<Run>
 sprites = new Dresser("PlatPlayer", fsm.GetNames()).Build();
 
 runSpeed = 3;

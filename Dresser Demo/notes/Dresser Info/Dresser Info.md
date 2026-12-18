@@ -1,5 +1,5 @@
 
-# Dresser v1.0.0 (202X.XX.XX) Info
+# Dresser v1.0.0 (2026.12.20) Info
 
 ## General
 

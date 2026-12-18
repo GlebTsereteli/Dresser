@@ -19,11 +19,11 @@ function DemoInit() {
 	// 8DIR: From DRESSER_8DIR_EAST to DRESSER_8DIR_SOUTH_EAST, in macro index order
 	DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]);
 	
-	// Solid object every player and bullet collides with
+	// Solid object all players and bullets collide with
 	#macro COLLIDER global.collider
 	COLLIDER = objWall;
 	
-	// Input for every demo
+	// Input keys for all demos
 	#macro KEYS global.keys
 	KEYS = {
 		left: ord("A"),
@@ -31,9 +31,8 @@ function DemoInit() {
 		up: ord("W"),
 		down: ord("S"),
 		jump: vk_space,
-		attack: vk_space,
-		shoot: mb_left,
-		melee: mb_right,
+		attack1: mb_left,
+		attack2: mb_right,
 		reload: ord("R"),
 	};
 	
