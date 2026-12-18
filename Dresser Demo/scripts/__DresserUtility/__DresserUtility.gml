@@ -7,6 +7,7 @@ function __DresserSystem() {
 		formatDir: undefined,
 		dirNames4: undefined,
 		dirNames8: undefined,
+		cache: {},
 	};
 	
 	return _system;

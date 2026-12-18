@@ -13,6 +13,8 @@
 function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	/// Parses sprites for all states. Errors with a list of every missing sprite.
 	/// Must be called before getting any sprites.
+	/// - - -
+	/// Definitions are cached by entity: later builds for the same entity skip parsing and return the first built definition.
 	/// 
 	/// @returns {Struct.Dresser}
 	/// @self Dresser

@@ -39,8 +39,17 @@ if (not __built) { \
 
 #macro __DRESSER_BUILD \
 __DRESSER_CATCH_BUILT; \
+var _cache = __DresserSystem().cache; \
+var _key = $"{instanceof(self)}:{__entity}"; \
+var _cached = _cache[$ _key]; \
+if (_cached != undefined) { \
+	__sprites = _cached; \
+	__built = true; \
+	return self; \
+} \
 __Parse(); \
 __built = true; \
+_cache[$ _key] = __sprites; \
 if (DRESSER_LOG_ENABLED) { \
 	__DresserLog($"{__GetMessagePrefix()}: Built {struct_names_count(__sprites)} states: {__states}"); \
 } \

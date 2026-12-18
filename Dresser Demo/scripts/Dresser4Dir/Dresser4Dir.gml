@@ -13,6 +13,8 @@
 function Dresser4Dir(_entity, _states) : __DresserDir(_entity, _states, 4) constructor {
 	/// Parses sprites for all states and directions. Errors with a list of every missing sprite.
 	/// Must be called before getting any sprites.
+	/// - - -
+	/// Definitions are cached by entity: later builds for the same entity skip parsing and return the first built definition.
 	/// 
 	/// @returns {Struct.Dresser4Dir}
 	/// @self Dresser4Dir

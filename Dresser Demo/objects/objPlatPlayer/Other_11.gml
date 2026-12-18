@@ -113,7 +113,7 @@ fsm.Add(STATE_LEDGE_HANG, {
 	Update: function() {
 		if (IsJumpHeld() or (GetMovePressed() == facing)) return fsm.Set(STATE_LEDGE_CLIMB);
 		if (inputX == -facing) return fsm.Set(STATE_FALL);
-		if (IsDropPressed()) return fsm.Set(STATE_WALL_SLIDE);
+		if (IsDropPressed()) return fsm.Set((GetWallDir() == facing) ? STATE_WALL_SLIDE : STATE_FALL);
 	},
 });
 fsm.Add(STATE_LEDGE_CLIMB, {

@@ -54,7 +54,6 @@
   },
   "name":"Dresser Demo",
   "resources":[
-    {"id":{"name":"fntDemo","path":"fonts/fntDemo/fntDemo.yy",},},
     {"id":{"name":"Dresser Info","path":"notes/Dresser Info/Dresser Info.yy",},},
     {"id":{"name":"README","path":"notes/README/README.yy",},},
     {"id":{"name":"objDemo","path":"objects/objDemo/objDemo.yy",},},
