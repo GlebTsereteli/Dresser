@@ -37,7 +37,7 @@ Any naming convention works, as long as the callback returns the sprite name as 
 
 ```js
 return $"spr{_entity}{_state}"; // sprPlayerRun
-return $"s_{string_lower(_entity)}_{string_lower(_state)}"; // s_player_run
+return $"s_{_entity}_{_state}"; // s_player_run
 return $"{_entity}{_state}Sprite"; // PlayerRunSprite
 ```
 
