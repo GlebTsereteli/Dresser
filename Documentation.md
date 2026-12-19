@@ -35,7 +35,8 @@ Unlike `.yymps` local packages, prefabs are only referenced and not copied, so D
 
 Turn off **Automatically remove unused assets when compiling** in your **Game Options**.
 
-With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as strings, which doesn't count as a mention, so they'd get removed and reported as missing.
+> [!WARNING]
+> With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as strings, which doesn't count as a mention, so they'd get removed and reported as missing.
 
 ### Updating
 
