@@ -57,7 +57,7 @@ Dresser finds sprites by name, so first make sure all the sprites you plan to ha
 
 We'll walk through both of these setups in every step below, so follow the one that matches your character.
 
-## 1. Establish Your Naming Convention
+## 1. Establish Naming Conventions
 
 Dresser needs a callback function that builds a sprite name from an Entity, a State and (if your character has Directions) a Direction. You provide it once at game start, and Dresser uses it to work out the name of every sprite it looks up.
 
