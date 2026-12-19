@@ -15,6 +15,21 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 - ℹ️ See [Setup](#setup) and [Examples](#examples) below as a quick intro, and refer to the [Documentation](Documentation.md) for details and full API reference. @TODO docs. The library also comes with full JSDoc.
 - ℹ️ Open the `Dresser Demo` project in this repo to see Dresser working in a platformer, 4/8-directional top-downs, and an overhead shooter.
 
+<table>
+  <tr>
+    <th width="25%">Platformer</th>
+    <th width="25%">4-Directional</th>
+    <th width="25%">8-Directional</th>
+    <th width="25%">Overhead</th>
+  </tr>
+  <tr>
+    <td><img width="100%" alt="Platformer" src="https://github.com/user-attachments/assets/4234a188-ccc9-4bc8-b935-009d9e081408" /></td>
+    <td><img width="100%" alt="4-Directional" src="https://github.com/user-attachments/assets/2b541d1c-b2c9-4962-a6c4-c053569ba497" /></td>
+    <td><img width="100%" alt="8-Directional" src="https://github.com/user-attachments/assets/3ed00dac-1ad2-4d02-9796-7e2d26508cc8" /></td>
+    <td><img width="100%" alt="Overhead" src="https://github.com/user-attachments/assets/d2d3dd98-f7fb-4346-8c40-0cacb88252f9" /></td>
+  </tr>
+</table>
+
 # Setup
 
 Call these once at game start to establish the naming convention Dresser uses to parse your sprites.
