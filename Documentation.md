@@ -122,7 +122,7 @@ sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build();
 
 ---
 
-### 3. Get Sprites
+## 3. Get Sprites
 
 Now that your naming is set up and your Dressers are built, you can ask a Dresser for the sprite of a State whenever you need it. Dresser hands you the sprite so you can apply it however you like, whether that's setting `sprite_index` or drawing it yourself with custom animation code.
 
