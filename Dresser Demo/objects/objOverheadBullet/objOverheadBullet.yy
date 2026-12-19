@@ -10,8 +10,8 @@
   "name":"objOverheadBullet",
   "overriddenProperties":[],
   "parent":{
-    "name":"Bullet",
-    "path":"folders/Demo/Examples/04. Overhead/Bullet.yy",
+    "name":"04. Overhead",
+    "path":"folders/Demo/Examples/04. Overhead.yy",
   },
   "parentObjectId":null,
   "persistent":false,

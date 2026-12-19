@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Graphics",
-    "path":"folders/Demo/Examples/02. 4-Directional/Graphics.yy",
+    "name":"Wall",
+    "path":"folders/Demo/Examples/02. 4-Directional/Wall.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

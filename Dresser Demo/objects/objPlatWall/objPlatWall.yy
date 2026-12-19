@@ -6,8 +6,8 @@
   "name":"objPlatWall",
   "overriddenProperties":[],
   "parent":{
-    "name":"01. Platformer",
-    "path":"folders/Demo/Examples/01. Platformer.yy",
+    "name":"Wall",
+    "path":"folders/Demo/Examples/01. Platformer/Wall.yy",
   },
   "parentObjectId":{
     "name":"objWall",

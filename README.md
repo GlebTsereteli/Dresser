@@ -93,7 +93,7 @@ sprite_index = sprites.GetFromAngle(state, _angle);
 # Features
 
 - **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `s_player_run` or `PlayerRunSprite`), configured once with a format callback.
-- **State Machine Agnostic**. States are plain names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all. Just pass in the state names you already use.
+- **State Machine Agnostic**. States are plain string names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all.
 - **State and Directional Definitions**. `Dresser` for state-only sprites (platformers, overhead), `Dresser4Dir` and `Dresser8Dir` for sprites per state and direction (top-down, isometric).
 - **Build-Time Validation**. Every missing sprite is reported together in one error per entity at build time, so you can fix them all in one go.
 - **Fast Lookups**. Everything is resolved at build time, so `.Get()` is a direct lookup with no string building or memory allocation. Definitions are also cached per entity, so building them in every instance's Create event only parses sprites once.

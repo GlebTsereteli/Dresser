@@ -6,8 +6,8 @@
   "name":"objOverheadWall",
   "overriddenProperties":[],
   "parent":{
-    "name":"Graphics",
-    "path":"folders/Demo/Examples/04. Overhead/Graphics.yy",
+    "name":"Wall",
+    "path":"folders/Demo/Examples/04. Overhead/Wall.yy",
   },
   "parentObjectId":{
     "name":"objWall",

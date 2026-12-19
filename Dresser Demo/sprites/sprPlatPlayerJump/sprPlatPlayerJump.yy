@@ -27,8 +27,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Player",
-    "path":"folders/Demo/Examples/01. Platformer/Player.yy",
+    "name":"Sprites",
+    "path":"folders/Demo/Examples/01. Platformer/Player/Sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

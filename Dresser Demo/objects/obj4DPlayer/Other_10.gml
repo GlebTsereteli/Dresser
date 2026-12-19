@@ -21,7 +21,7 @@ UpdateDir = function() {
 		angle = point_direction(0, 0, inputX, inputY);
 		
 		// @DRESSER: Snap the angle to a 4DIR macro index (0 = RIGHT, 1 = UP, 2 = LEFT, 3 = DOWN)
-		dir = round(angle / 90)
+		dir = round(angle / 90) mod 4;
 	}
 };
 UpdateSprite = function() {

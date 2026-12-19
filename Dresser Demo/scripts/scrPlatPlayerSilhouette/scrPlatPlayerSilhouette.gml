@@ -1,5 +1,5 @@
 
-function PlatSilhouette(_owner) constructor {
+function PlatPlayerSilhouette(_owner) constructor {
 	owner = _owner;
 	offsetX = -5;
 	offsetY = 2;

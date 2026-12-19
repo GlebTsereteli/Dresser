@@ -6,8 +6,8 @@
   "name":"obj8DWall",
   "overriddenProperties":[],
   "parent":{
-    "name":"Graphics",
-    "path":"folders/Demo/Examples/03. 8-Directional/Graphics.yy",
+    "name":"Wall",
+    "path":"folders/Demo/Examples/03. 8-Directional/Wall.yy",
   },
   "parentObjectId":{
     "name":"objWall",

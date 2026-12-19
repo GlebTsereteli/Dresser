@@ -38,6 +38,6 @@ speedX = 0;
 speedY = 0;
 facing = 1;
 
-silhouette = new PlatSilhouette(id);
+silhouette = new PlatPlayerSilhouette(id);
 
 fsm.Set(STATE_IDLE);

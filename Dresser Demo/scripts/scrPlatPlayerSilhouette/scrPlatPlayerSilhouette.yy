@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scrPlatSilhouette",
+  "%Name":"scrPlatPlayerSilhouette",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scrPlatSilhouette",
+  "name":"scrPlatPlayerSilhouette",
   "parent":{
     "name":"Player",
     "path":"folders/Demo/Examples/01. Platformer/Player.yy",
