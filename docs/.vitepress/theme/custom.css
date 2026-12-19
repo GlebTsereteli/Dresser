@@ -1,0 +1,28 @@
+.VPHomeHero .text {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.VPHomeHero .tagline {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.VPHome .vp-doc .VPTeamMembers.medium.count-1 .container {
+  margin: 0 auto !important;
+  max-width: 564px !important;
+}
+.VPHomeHero .tagline .accent {
+  color: var(--vp-c-brand-1);
+}
+.demo-table {
+  overflow-x: auto;
+}
+.vp-doc .demo-table table {
+  display: table;
+  width: 100%;
+  min-width: 640px;
+  margin: 0;
+  table-layout: fixed;
+}
+.vp-doc .demo-table th {
+  text-align: center;
+}

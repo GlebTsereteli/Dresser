@@ -1,0 +1,35 @@
+# What Is Dresser?
+
+Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each State and Direction. It works for side view, 4/8-directional and overhead games.
+
+Just like a real-life dresser, the library keeps your sprites organized so you can take the right one when needed. Getting dressed is up to you. That separation is what makes Dresser compatible with any animation setup and state machine.
+
+| Platformer | 4-Directional |
+| --- | --- |
+| <ZoomImage src="/demos/platformer.png" alt="Platformer demo" /> | <ZoomImage src="/demos/4directional.png" alt="4-Directional demo" /> |
+| **8-Directional** | **Overhead** |
+| <ZoomImage src="/demos/8directional.png" alt="8-Directional demo" /> | <ZoomImage src="/demos/overhead.png" alt="Overhead demo" /> |
+
+* ℹ️ Dresser is distributed as a prefab through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See :Installation: for instructions.
+* ℹ️ See the :Getting Started: page to set up your first character.
+* ℹ️ Open the `Dresser Demo` project in the [GitHub repository](https://github.com/glebtsereteli/Dresser) to see all four demos above in action.
+
+## Features
+
+- **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `s_player_run` or `PlayerRunSprite`), configured once with a [format callback](/api/setup).
+- **State Machine Agnostic**. States are plain string names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all.
+- **State Only And Directional**. :Dresser: for sprites per State (platformers, overhead), [Dresser4Dir and Dresser8Dir](/api/dresserDir) for sprites per State and Direction (top-down, isometric).
+- **Build-Time Validation**. Every missing sprite is reported together in one error per Entity at build time, so you can fix them all in one go.
+- **Fast Lookups**. Everything is resolved at build time, so `.Get()` is a direct lookup with no string building or memory allocation. Sprites are also cached per Entity, so building a Dresser in every instance's Create event only parses them once.
+
+## Credits
+
+- Created and maintained by [Gleb Tsereteli](https://github.com/GlebTsereteli).
+- Initially created as a submission for [TabularElf](https://tabelf.link/)'s [Cookbook Jam #7](https://www.gamemakerkitchen.com/cookbooks/cookbook-7/).
+
+### Demo Assets
+
+- [Fantasy Knight](https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character) by [Nauris Amatnieks](https://aamatniekss.itch.io).
+- [Adventurer 2D Top-Down](https://xzany.itch.io/top-down-adventurer-character) by [Mattz Art](https://xzany.itch.io).
+- [8 Directional Fox Character](https://hormelz.itch.io/8-directional-fox-character) by [Hormelz](https://hormelz.itch.io).
+- [Animated Top Down Survivor Player](https://opengameart.org/content/animated-top-down-survivor-player) by [rileygombart](https://opengameart.org/users/rileygombart).
