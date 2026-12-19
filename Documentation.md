@@ -6,23 +6,25 @@ Welcome to the Dresser documentation! If you're new here, start with the [README
 > Press the **Outline** button in the top right corner of this page to open a table of contents and jump between sections.
 > <img src="Images/OutlineButton.gif" alt="The Outline button in GitHub's file toolbar" width="280">
 
-## Installation
+<br>
+
+# Installation
 
 Dresser is distributed as a [prefab](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm), installed through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). It supports GameMaker version [LTS 2026.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
 
 > [!TIP]
 > New to prefabs? Check out [Libraries and the State of Prefabs](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs) by [TabularElf](https://tabelf.link/) to learn more about them.
 
-### 1. Add The GameMaker Kitchen Registry
+## 1. Add The GameMaker Kitchen Registry
 
 Dresser is hosted on the [GameMaker Kitchen](https://www.gamemakerkitchen.com/) package registry. Add `https://gmpm.gamemakerkitchen.com/` as a Package Source in the Package Manager by following [this illustrated guide](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs/blob/release/adding-gmk-registry.md).
 
-### 2. Install Dresser
+## 2. Install Dresser
 
 1. In the Package Manager, switch the Package Source to GameMaker Kitchen and find Dresser in the package list.
 2. Pick the latest version and install it. Dresser now shows up in the [Prefab Library](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm).
 
-### 3. Add Dresser To Your Project
+## 3. Add Dresser To Your Project
 
 Right-click Dresser in the Prefab Library and select **Add Collection Reference**. Do this for every project that uses Dresser.
 
@@ -31,19 +33,21 @@ Unlike `.yymps` local packages, prefabs are only referenced and not copied, so D
 > [!NOTE]
 > GameMaker's code editors and Feather [don't currently recognize](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs#known-issues) functions and macros that come from prefabs, so there's no syntax highlighting or autocomplete for them. Your code will still compile and run though.
 
-### 4. Disable Unused Asset Removal
+## 4. Disable Unused Asset Removal
 
 Turn off **Automatically remove unused assets when compiling** in your **Game Options**.
 
 > [!WARNING]
 > With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as strings, which doesn't count as a mention, so they'd get removed and reported as missing.
 
-### Updating
+## Updating
 
 1. Right-click Dresser in the Prefab Library and select **Show in Package Manager**, then install the new version.
 2. Right-click it again and select **Upgrade Prefab Collection** to move your project to that version.
 
-## Setup
+<br>
+
+# Setup
 
 Once Dresser is installed, getting it running takes three steps: establish how your sprites are named, build a Dresser for your character, and get sprites from it.
 
@@ -53,7 +57,7 @@ Dresser finds sprites by name, so first make sure all the sprites you plan to ha
 
 We'll walk through both of these setups in every step below, so follow the one that matches your character.
 
-### 1. Establish Your Naming Convention
+## 1. Establish Your Naming Convention
 
 Dresser needs a callback function that builds a sprite name from an Entity, a State and (if your character has Directions) a Direction. You provide it once at game start, and Dresser uses it to work out the name of every sprite it looks up.
 
@@ -62,7 +66,7 @@ Any naming convention works, whatever your asset prefix (like `spr`, `s` or none
 > [!TIP]
 > A good place to call these setup functions is a script asset, since code outside of functions in a script runs at the very start of the game, before the first room is loaded.
 
-#### State Only
+### State Only
 
 Call [`DresserSetupFormat()`](#dressersetupformat) with a function that takes `entity` and `state` strings:
 
@@ -73,7 +77,7 @@ DresserSetupFormat(function(_entity, _state) {
 });
 ```
 
-#### State + Direction
+### State + Direction
 
 Call [`DresserSetupFormatDir()`](#dressersetupformatdir) with a function that takes `entity`, `state` and `dir` strings. Then set the names of your Directions, in counterclockwise order:
 
@@ -90,9 +94,7 @@ DresserSetup4DirNames(["Right", "Up", "Left", "Down"]);
 DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]);
 ```
 
----
-
-### 2. Build A Dresser
+## 2. Build A Dresser
 
 Create a Dresser with an Entity name and the list of its States, then call `.Build()` to parse and store sprites for all States (and Directions if you have them). The method will report any missing sprites in a single error.
 
@@ -100,7 +102,7 @@ States must be strings, matching the State part of your sprite names. This lets 
 
 Dressers are cached per Entity, so it's safe to build one in every instance's Create event.
 
-#### State Only
+### State Only
 
 Use `Dresser` when your sprites don't depend on a Direction. Each State gets one sprite:
 
@@ -109,7 +111,7 @@ Use `Dresser` when your sprites don't depend on a Direction. Each State gets one
 sprites = new Dresser("Player", ["Idle", "Run"]).Build();
 ```
 
-#### State + Direction
+### State + Direction
 
 Use `Dresser4Dir` for 4 Directions, or `Dresser8Dir` for 8. Each State gets one sprite per Direction:
 
@@ -124,7 +126,7 @@ sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build();
 
 Now that your naming is set up and your Dressers are built, you can ask a Dresser for the sprite of a State whenever you need it. Dresser hands you the sprite so you can apply it however you like, whether that's setting `sprite_index` or drawing it yourself with custom animation code.
 
-#### State Only
+### State Only
 
 ```js
 // When the State changes
@@ -132,7 +134,7 @@ sprite_index = sprites.Get(state); // Gets the sprite for the new State
 image_index = 0; // Restarts animation
 ```
 
-#### State + Direction
+### State + Direction
 
 Pass a Direction to `.Get()` along with the State, as an index: `0` to `3` for 4 Directions, or `0` to `7` for 8, counting counterclockwise from right. Use the `DRESSER_4DIR_*` and `DRESSER_8DIR_*` macros to pick one by name:
 
