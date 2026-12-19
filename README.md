@@ -9,8 +9,8 @@ Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-
 
 Just like a real-life dresser, the library keeps your sprites organized so you can take the right one when needed. Getting dressed is up to you. That separation is what makes Dresser compatible with any animation setup and state machine.
 
-* ℹ️ Dresser is distributed as a GameMaker prefab instead of a classic `.yymps` local package and can be installed directly inside the IDE. See [Installation](Documentation.md#installation) for instructions. @TODO docs
-* ℹ️ Refer to [Setup](#setup) and [Examples](#examples) below to get started, and to the [Documentation](Documentation.md) for details and full API reference. @TODO docs. The library also comes with full JSDoc.
+* ℹ️ Dresser is distributed as a **prefab** instead of a classic `.yymps` local package and can be installed directly from [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See [Installation](Documentation.md#installation) for instructions. @TODO docs
+* ℹ️ See [Setup](#setup) and [Examples](#examples) below as a quick intro, and refer to the [Documentation](Documentation.md) for details and full API reference. @TODO docs. The library also comes with full JSDoc.
 * ℹ️ Open the `Dresser Demo` project in this repo to see Dresser working in a platformer, 4/8-directional top-downs, and an overhead shooter.
 
 # Setup
@@ -101,7 +101,9 @@ sprite_index = sprites.GetFromAngle(state, _angle);
 # Credits
 - Created and maintained by [Gleb Tsereteli](https://github.com/GlebTsereteli).
 - Initially created as a submission for [TabularElf](https://tabelf.link/)'s [Cookbook Jam #7](https://www.gamemakerkitchen.com/cookbooks/cookbook-7/).
-- Platformer demo assets: [Fantasy Knight](https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character) by [Nauris Amatnieks](https://aamatniekss.itch.io).
-- 4-directional demo assets: [Adventurer 2D Top-Down](https://xzany.itch.io/top-down-adventurer-character) by [Mattz Art](https://xzany.itch.io).
-- 8-directional demo assets: [8 Directional Fox Character](https://hormelz.itch.io/8-directional-fox-character) by [Hormelz](https://hormelz.itch.io).
-- Overhead demo assets: [Animated Top Down Survivor Player](https://opengameart.org/content/animated-top-down-survivor-player) by [rileygombart](https://opengameart.org/users/rileygombart).
+
+## Demo Assets
+- [Fantasy Knight](https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character) by [Nauris Amatnieks](https://aamatniekss.itch.io).
+- [Adventurer 2D Top-Down](https://xzany.itch.io/top-down-adventurer-character) by [Mattz Art](https://xzany.itch.io).
+- [8 Directional Fox Character](https://hormelz.itch.io/8-directional-fox-character) by [Hormelz](https://hormelz.itch.io).
+- [Animated Top Down Survivor Player](https://opengameart.org/content/animated-top-down-survivor-player) by [rileygombart](https://opengameart.org/users/rileygombart).
