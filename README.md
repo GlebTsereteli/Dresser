@@ -5,7 +5,7 @@
 
 <br/>
 
-Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each state and direction. It supports side view, 4/8-directional, and overhead perspectives.
+Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each state and direction.
 
 Just like a real-life dresser, the library keeps your sprites organized so you can take the right one when needed. Getting dressed is up to you. That separation is what makes Dresser compatible with any animation setup and state machine.
 
