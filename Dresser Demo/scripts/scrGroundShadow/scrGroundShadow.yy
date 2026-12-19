@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrGroundShadow",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrGroundShadow",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Demo/Core/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

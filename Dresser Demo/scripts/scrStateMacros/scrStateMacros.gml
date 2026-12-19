@@ -12,14 +12,14 @@
 #macro STATE_LEDGE_HANG "LedgeHang"
 #macro STATE_LEDGE_CLIMB "LedgeClimb"
 
-// Top-Down 4dir
+// 4-Directional
 #macro STATE_ATTACK_1 "Attack1"
 #macro STATE_ATTACK_2 "Attack2"
 
-// Top-Down 8dir
+// 8-Directional
 #macro STATE_WALK "Walk"
 
-// Top-Down Shooter
+// Overhead
 #macro STATE_MOVE "Move"
 #macro STATE_SHOOT "Shoot"
 #macro STATE_RELOAD "Reload"

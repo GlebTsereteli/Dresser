@@ -2,9 +2,9 @@ EVENT_METHODS;
 
 demos = [
 	new Demo("Platformer", rmPlat),
-	new Demo("Top-Down 4dir", rmTD4),
-	new Demo("Top-Down 8dir", rmTD8),
-	new Demo("Top-Down Shooter", rmTDS),
+	new Demo("4-Directional", rm4D),
+	new Demo("8-Directional", rm8D),
+	new Demo("Overhead", rmOverhead),
 ];
 index = 0;
 

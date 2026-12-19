@@ -23,7 +23,7 @@ function DresserSetupFormat(_callback) {
 /// The callback is called once per state and direction and must return the sprite name.
 /// `entity` is the name passed to `Dresser4Dir()` or `Dresser8Dir()`, `state` is one of its states and `dir` is a direction name set with `DresserSetup4DirNames()` or `DresserSetup8DirNames()`.
 /// - - -
-/// Example for `sprTD8PlayerRunNE`: `function(_entity, _state, _dir) { return $"spr{_entity}{_state}{_dir}"; };`
+/// Example for `spr8DPlayerRunNE`: `function(_entity, _state, _dir) { return $"spr{_entity}{_state}{_dir}"; };`
 /// Example for `spr_player_run_ne`: `function(_entity, _state, _dir) { return $"spr_{_entity}_{_state}_{_dir}"; };`
 /// 
 /// @param {Function} callback The function to build sprite names with. Format: `function(entity, state, dir)`, must return a `String`.
