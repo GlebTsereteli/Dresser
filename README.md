@@ -5,13 +5,13 @@
 
 <br/>
 
-Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each state and direction.
+Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each state and direction. The library supports all common art perspectives: Platformer, 4/8-Directional Top-Down, Overhead, etc.
 
 Just like a real-life dresser, the library keeps your sprites organized so you can take the right one when needed. Getting dressed is up to you. That separation is what makes Dresser compatible with any animation setup and state machine.
 
-ℹ️ Dresser is distributed as a **prefab** instead of a classic `.yymps` local package and can be installed directly from the [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See [Installation](Documentation.md#installation) for instructions. @TODO docs
-ℹ️ See [Setup](#setup) and [Examples](#examples) below as a quick intro, and refer to the [Documentation](Documentation.md) for details and full API reference. @TODO docs. The library also comes with full JSDoc.
-ℹ️ Open the `Dresser Demo` project in this repo to see Dresser working in a platformer, 4/8-directional top-downs, and an overhead shooter.
+- ℹ️ Dresser is distributed as a **prefab** instead of a classic `.yymps` local package and can be installed directly from the [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See [Installation](Documentation.md#installation) for instructions. @TODO docs
+- ℹ️ See [Setup](#setup) and [Examples](#examples) below as a quick intro, and refer to the [Documentation](Documentation.md) for details and full API reference. @TODO docs. The library also comes with full JSDoc.
+- ℹ️ Open the `Dresser Demo` project in this repo to see Dresser working in a platformer, 4/8-directional top-downs, and an overhead shooter.
 
 # Setup
 
