@@ -4,7 +4,7 @@ Welcome to the Dresser documentation! If you're new here, start with the [README
 
 > [!TIP]
 > Press the **Outline** button in the top right corner of this page to open a table of contents and jump between sections.
-> <img src="Images/OutlineButton.png" alt="The Outline button in GitHub's file toolbar" width="280">
+> <img src="Images/OutlineButton.gif" alt="The Outline button in GitHub's file toolbar" width="280">
 
 ## Installation
 
@@ -42,8 +42,6 @@ Turn off **Automatically remove unused assets when compiling** in your **Game Op
 
 1. Right-click Dresser in the Prefab Library and select **Show in Package Manager**, then install the new version.
 2. Right-click it again and select **Upgrade Prefab Collection** to move your project to that version.
-
----
 
 ## Setup
 
