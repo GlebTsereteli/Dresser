@@ -2,16 +2,11 @@
 
 Welcome to the Dresser documentation! If you're new here, start with the [README](README.md) for a quick intro and examples.
 
-Here's what you'll find on this page:
-- [Installation](#installation). Getting Dresser into your project and keeping it up to date.
-- [Concepts](#concepts). Entities, states and directions, and how sprite names are parsed.
-- [Setup](#setup). Teaching Dresser your naming convention.
-- [Classes](#classes). Full API reference for `Dresser`, `Dresser4Dir` and `Dresser8Dir`.
-- [Macros](#macros). Direction indices and configuration.
-- [Examples](#examples). Real use cases for state machines, mirroring and angles.
-- [Troubleshooting](#troubleshooting). Common errors and how to fix them.
+> [!TIP]
+> Press the **Outline** button in the top right corner of this page to open a table of contents and jump between sections.
+> <img src="Images/OutlineButton.png" alt="The Outline button in GitHub's file toolbar" width="280">
 
-# Installation
+## Installation
 
 Dresser is distributed as a [prefab](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm), installed through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). It supports GameMaker version [LTS 2026.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
 
@@ -42,7 +37,116 @@ Turn off **Automatically remove unused assets when compiling** in your **Game Op
 
 With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as strings, which doesn't count as a mention, so they'd get removed and reported as missing.
 
-## Updating
+### Updating
 
 1. Right-click Dresser in the Prefab Library and select **Show in Package Manager**, then install the new version.
 2. Right-click it again and select **Upgrade Prefab Collection** to move your project to that version.
+
+---
+
+## Setup
+
+Once Dresser is installed, getting it running takes three steps: establish how your sprites are named, build a Dresser for your character, and get sprites from it.
+
+Dresser finds sprites by name, so first make sure all the sprites you plan to handle with Dresser follow a consistent naming pattern.
+- **State Only**. For characters in platformers or overhead shooter games, sprites are named after their Entity and State (e.g. `sprPlayerIdle`, `spr_player_attack` or `PlayerRunSprite`).
+- **State + Direction**. For characters that face several Directions in top-down games, sprites are named after their Entity, State and Direction (e.g. `sprPlayerIdleE`, `spr_player_attack_ne` or `PlayerRunRight`).
+
+We'll walk through both of these setups in every step below, so follow the one that matches your character.
+
+### 1. Establish Your Naming Convention
+
+Dresser needs a callback function that builds a sprite name from an Entity, a State and (if your character has Directions) a Direction. You provide it once at game start, and Dresser uses it to work out the name of every sprite it looks up.
+
+Any naming convention works, whatever your asset prefix (like `spr`, `s` or none) or casing style (`camelCase`, `snake_case`, `PascalCase`), as long as the function returns the sprite name as a string.
+
+> [!TIP]
+> A good place to call these setup functions is a script asset, since code outside of functions in a script runs at the very start of the game, before the first room is loaded.
+
+#### State Only
+
+Call [`DresserSetupFormat()`](#dressersetupformat) with a function that takes `entity` and `state` strings:
+
+```js
+// Script asset. Names sprites spr<Entity><State>, like sprPlayerRun
+DresserSetupFormat(function(_entity, _state) {
+	return $"spr{_entity}{_state}";
+});
+```
+
+#### State + Direction
+
+Call [`DresserSetupFormatDir()`](#dressersetupformatdir) with a function that takes `entity`, `state` and `dir` strings. Then set the names of your Directions, in counterclockwise order:
+
+```js
+// Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunNE
+DresserSetupFormatDir(function(_entity, _state, _dir) {
+	return $"spr{_entity}{_state}{_dir}";
+});
+
+// Names of the 4 Directions for 4-directional Dressers
+DresserSetup4DirNames(["Right", "Up", "Left", "Down"]);
+
+// Names of the 8 Directions for 8-directional Dressers
+DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]);
+```
+
+---
+
+### 2. Build A Dresser
+
+Create a Dresser with an Entity name and the list of its States, then call `.Build()` to parse and store sprites for all States (and Directions if you have them). The method will report any missing sprites in a single error.
+
+States must be strings, matching the State part of your sprite names. This lets you pass the list straight from your state machine (like [`.get_states()`](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states) from [SnowState](https://github.com/sohomsahaun/SnowState)).
+
+Dressers are cached per Entity, so it's safe to build one in every instance's Create event.
+
+#### State Only
+
+Use `Dresser` when your sprites don't depend on a Direction. Each State gets one sprite:
+
+```js
+// Create event. Finds sprPlayerIdle and sprPlayerRun
+sprites = new Dresser("Player", ["Idle", "Run"]).Build();
+```
+
+#### State + Direction
+
+Use `Dresser4Dir` for 4 Directions, or `Dresser8Dir` for 8. Each State gets one sprite per Direction:
+
+```js
+// Create event. Finds sprPlayerIdleRight, sprPlayerIdleUp, sprPlayerRunRight...
+sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build();
+```
+
+---
+
+### 3. Get Sprites
+
+Now that your naming is set up and your Dressers are built, you can ask a Dresser for the sprite of a State whenever you need it. Dresser hands you the sprite so you can apply it however you like, whether that's setting `sprite_index` or drawing it yourself with custom animation code.
+
+#### State Only
+
+```js
+// When the State changes
+sprite_index = sprites.Get(state); // Gets the sprite for the new State
+image_index = 0; // Restarts animation
+```
+
+#### State + Direction
+
+Pass a Direction to `.Get()` along with the State, as an index: `0` to `3` for 4 Directions, or `0` to `7` for 8, counting counterclockwise from right. Use the `DRESSER_4DIR_*` and `DRESSER_8DIR_*` macros to pick one by name:
+
+```js
+// Create event. Faces down
+dir = DRESSER_4DIR_DOWN;
+
+// Step event. Gets the sprite for the current State and Direction
+sprite_index = sprites.Get(state, dir);
+```
+
+The index usually comes from a facing angle, and [`.GetFromAngle()`](#getfromangle) snaps any angle to the closest Direction.
+
+---
+
+That's it! You now have Dresser up and running. If anything goes wrong, `.Build()` tells you exactly which sprites it couldn't find.
