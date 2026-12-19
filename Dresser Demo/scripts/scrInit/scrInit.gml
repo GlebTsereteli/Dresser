@@ -1,6 +1,7 @@
 
 function DemoInit() {
 	randomize();
+	window_enable_borderless_fullscreen(true);
 	
 	// @DRESSER: Sprite name format for Dresser, e.g. sprPlatPlayerRun
 	DresserSetupFormat(function(_entity, _state) {

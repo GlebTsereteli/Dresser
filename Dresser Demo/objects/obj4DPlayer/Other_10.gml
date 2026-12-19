@@ -58,5 +58,5 @@ IsMoveHeld = function() {
 	return ((inputX != 0) or (inputY != 0));
 };
 IsAttackPressed = function() {
-	return mouse_check_button_pressed(KEYS.attack1);
+	return (mouse_check_button_pressed(KEYS.attack1) and not is_mouse_over_debug_overlay());
 };

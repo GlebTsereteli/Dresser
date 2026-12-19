@@ -1,4 +1,4 @@
 
 tailLength = 96;
-width = 10;
+w = 10;
 hit = false;

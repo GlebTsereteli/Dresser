@@ -1,10 +1,10 @@
 // feather ignore all
 
-function GroundShadow(_width, _height) constructor {
+function GroundShadow(_w, _h) constructor {
 	owner = other.id;
 	sprite = sprShadow;
-	scaleX = _width / sprite_get_width(sprite);
-	scaleY = _height / sprite_get_height(sprite);
+	scaleX = _w / sprite_get_width(sprite);
+	scaleY = _h / sprite_get_height(sprite);
 	color = c_black;
 	alpha = 0.35;
 	

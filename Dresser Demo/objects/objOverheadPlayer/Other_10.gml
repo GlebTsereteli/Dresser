@@ -65,10 +65,10 @@ IsMovingBackward = function() {
 	return (IsMoveHeld() and (abs(GetMoveDiff()) >= 135));
 };
 IsShootPressed = function() {
-	return mouse_check_button_pressed(KEYS.attack1);
+	return (mouse_check_button_pressed(KEYS.attack1) and not is_mouse_over_debug_overlay());
 };
 IsMeleePressed = function() {
-	return mouse_check_button_pressed(KEYS.attack2);
+	return (mouse_check_button_pressed(KEYS.attack2) and not is_mouse_over_debug_overlay());
 };
 IsReloadPressed = function() {
 	return keyboard_check_pressed(KEYS.reload);

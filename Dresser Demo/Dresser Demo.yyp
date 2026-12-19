@@ -87,6 +87,7 @@
     {"id":{"name":"DresserDirections","path":"scripts/DresserDirections/DresserDirections.yy",},},
     {"id":{"name":"DresserSetup","path":"scripts/DresserSetup/DresserSetup.yy",},},
     {"id":{"name":"scrCollision","path":"scripts/scrCollision/scrCollision.yy",},},
+    {"id":{"name":"scrDemoInterface","path":"scripts/scrDemoInterface/scrDemoInterface.yy",},},
     {"id":{"name":"scrGroundShadow","path":"scripts/scrGroundShadow/scrGroundShadow.yy",},},
     {"id":{"name":"scrInit","path":"scripts/scrInit/scrInit.yy",},},
     {"id":{"name":"scrOverheadGun","path":"scripts/scrOverheadGun/scrOverheadGun.yy",},},

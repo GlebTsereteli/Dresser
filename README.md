@@ -25,7 +25,7 @@ DresserSetupFormat(function(_entity, _state) {
     return $"spr{_entity}{_state}"; // spr<Player><Run>
 });
 
-// Sprite names for state+directional definitions. For 4/8-directional games
+// Sprite names for state + direct definitions. For 4/8-directional top-down games
 DresserSetupFormatDir(function(_entity, _state, _dir) {
     return $"spr{_entity}{_state}{_dir}"; // spr<Player><Attack><NE>
 });

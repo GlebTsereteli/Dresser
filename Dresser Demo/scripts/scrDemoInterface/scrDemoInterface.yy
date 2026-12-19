@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrDemoInterface",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrDemoInterface",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Demo/Core/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
