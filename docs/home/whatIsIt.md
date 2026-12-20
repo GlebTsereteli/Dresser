@@ -10,9 +10,9 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 | **8-Directional** | **Overhead** |
 | <ZoomImage src="/demos/8directional.png" alt="8-Directional demo" /> | <ZoomImage src="/demos/overhead.png" alt="Overhead demo" /> |
 
-* ℹ️ Dresser is distributed as a prefab through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See :Installation: for instructions.
+* ℹ️ Dresser is distributed as a **prefab** through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See :Installation: for instructions.
 * ℹ️ See the :Getting Started: page to set up your first character.
-* ℹ️ Open the `Dresser Demo` project in the [GitHub repository](https://github.com/glebtsereteli/Dresser) to see all four demos above in action.
+* ℹ️ Download the Demo project from the [latest release](https://github.com/glebtsereteli/Dresser/releases/latest/) page to see Dresser used in different perspectives.
 
 ## Features
 

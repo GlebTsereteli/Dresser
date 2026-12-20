@@ -11,9 +11,9 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 
 ---
 
-- ℹ️ Dresser is distributed as a **prefab** instead of a classic `.yymps` local package and can be installed directly from the [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See [Installation](https://glebtsereteli.github.io/Dresser/home/gettingStarted#installation) for instructions.
-- ℹ️ See the [Example](#example) below for a short intro, and refer to the [Documentation](https://glebtsereteli.github.io/Dresser/) for details and [full API reference](https://glebtsereteli.github.io/Dresser/api/overview). The library also comes with full JSDoc.
-- ℹ️ Check out the `Dresser Demo` project to see Dresser working in a platformer, 4/8-directional top-downs, and an overhead shooter.
+- ℹ️ Dresser is distributed as a **prefab** through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See [Installation](https://glebtsereteli.github.io/Dresser/home/gettingStarted#installation) for instructions.
+- ℹ️ Refer to the [Documentation](https://glebtsereteli.github.io/Dresser/) for usage examples and full API reference.
+- ℹ️ Download the Demo project from the [latest release](https://github.com/glebtsereteli/Dresser/releases/latest/) page to see Dresser used in different perspectives.
 
 <table>
   <tr>
