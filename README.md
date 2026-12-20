@@ -50,11 +50,11 @@ DresserSetup4DirNames(["Right", "Up", "Left", "Down"]);
 DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]);
 ```
 
-Any naming convention works, as long as the callback returns the sprite name as a string. For an entity `"Player"` and a state `"Run"`:
+Any naming convention works, as long as the callback returns the sprite name as a string:
 
 ```js
 return $"spr{_entity}{_state}"; // sprPlayerRun
-return $"s_{_entity}_{_state}"; // s_player_run
+return $"spr_{_entity}_{_state}"; // spr_player_run
 return $"{_entity}{_state}Sprite"; // PlayerRunSprite
 ```
 
@@ -109,7 +109,7 @@ sprite_index = sprites.GetFromAngle(state, _angle);
 
 # Features
 
-- **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `s_player_run` or `PlayerRunSprite`), configured once with a format callback.
+- **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `spr_player_run` or `PlayerRunSprite`), configured once with a format callback.
 - **State Machine Agnostic**. States are plain string names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all.
 - **State and Directional Definitions**. `Dresser` for state-only sprites (platformers, overhead), `Dresser4Dir` and `Dresser8Dir` for sprites per state and direction (top-down, isometric).
 - **Build-Time Validation**. Every missing sprite is reported together in one error per entity at build time, so you can fix them all in one go.

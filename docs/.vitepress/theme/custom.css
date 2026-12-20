@@ -26,3 +26,13 @@
 .vp-doc .demo-table th {
   text-align: center;
 }
+.vp-doc .side-by-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 32px;
+  margin: 20px 0;
+}
+.vp-doc .side-by-side table {
+  margin: 0;
+}

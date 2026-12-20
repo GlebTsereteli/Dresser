@@ -44,7 +44,7 @@ GameMaker's code editors and Feather [don't currently recognize](https://github.
 Turn off **Automatically remove unused assets when compiling** in your **Game Options**.
 
 :::warning
-With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as strings, which doesn't count as a mention, so they'd get removed and reported as missing.
+With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as :Strings:, which doesn't count as a mention, so they'd get removed and reported as missing.
 :::
 
 ### Updating
@@ -57,8 +57,8 @@ With this option on, GameMaker removes every sprite that isn't directly mentione
 Once Dresser is installed, getting it running takes three steps: establish how your sprites are named, build a Dresser for your character, and get sprites from it.
 
 Dresser finds sprites by name, so first make sure all the sprites you plan to handle with Dresser follow a consistent naming pattern.
-- **State Only**. For characters in platformers or overhead shooter games, sprites are named after their Entity and State (e.g. `sprPlayerIdle`, `spr_player_attack` or `PlayerRunSprite`).
-- **State + Direction**. For characters that face several Directions in top-down games, sprites are named after their Entity, State and Direction (e.g. `sprPlayerIdleE`, `spr_player_attack_ne` or `PlayerRunRight`).
+- **State Only**. For characters in platformers or overhead shooter games, sprites are named after their :Entity: and :State: (e.g. `sprPlayerIdle`, `spr_player_attack` or `PlayerRunSprite`).
+- **State + Direction**. For characters that face several :Directions: in top-down games, sprites are named after their :Entity:, :State: and :Direction: (e.g. `sprPlayerIdleE`, `spr_player_attack_ne` or `PlayerRunRight`).
 
 We'll walk through both of these setups in every step below, so follow the one that matches your character.
 
@@ -66,88 +66,125 @@ We'll walk through both of these setups in every step below, so follow the one t
 
 ### 1. Establish Naming Conventions
 
-Dresser needs a callback function that builds a sprite name from an Entity, a State and (if your character has Directions) a Direction. You provide it once at game start, and Dresser uses it to work out the name of every sprite it looks up.
+Dresser needs a callback function that builds a sprite name from an :Entity:, a :State: and (if your character has :Directions:) a :Direction:. You provide it once at game start, and Dresser uses it to work out the name of every sprite it looks up.
 
-Any naming convention works, whatever your asset prefix (like `spr`, `s` or none) or casing style (`camelCase`, `snake_case`, `PascalCase`), as long as the function returns the sprite name as a string.
+Any naming convention works, whatever your asset prefix (like `spr`, `s` or none) or casing style (`camelCase`, `snake_case`, `PascalCase`), as long as the function returns the sprite name as a :String:.
 
 :::tip
 A good place to call these setup functions is a script asset, since code outside of functions in a script runs at the very start of the game, before the first room is loaded.
 :::
 
-:::info State Only
-Call [`DresserSetupFormat()`](/api/setup#dressersetupformat) with a function that takes `entity` and `state` strings:
+::::info State Only
+Call :DresserSetupFormat(): with a function that takes `entity` and `state` :Strings::
 
-```js
+:::code-group
+```js [camelCase]
 // Script asset. Names sprites spr<Entity><State>, like sprPlayerRun
 DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr{_entity}{_state}";
 });
 ```
+
+```js [snake_case]
+// Script asset. Names sprites spr_<entity>_<state>, like spr_player_run
+DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+	return $"spr_{_entity}_{_state}";
+});
+```
+
+```js [PascalCase]
+// Script asset. Names sprites <Entity><State>Sprite, like PlayerRunSprite
+DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+	return $"{_entity}{_state}Sprite";
+});
+```
 :::
+::::
 
-:::info State + Direction
-Call [`DresserSetupFormatDir()`](/api/setup#dressersetupformatdir) with a function that takes `entity`, `state` and `dir` strings. Then set the names of your Directions, in counterclockwise order:
+::::info State + Direction
+Call :DresserSetupFormatDir(): with a function that takes `entity`, `state` and `dir` :Strings:. Then set the names of your :Directions:, in counterclockwise order:
 
-```js
+:::code-group
+```js [4 Directions]
+// Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunRight
+DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+	return $"spr{_entity}{_state}{_dir}";
+});
+
+// Names of the 4 Directions, counterclockwise from right
+DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
+```
+
+```js [8 Directions]
 // Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunNE
 DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
 });
 
-// Names of the 4 Directions for 4-directional Dressers
-DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
-
-// Names of the 8 Directions for 8-directional Dressers
+// Names of the 8 Directions, counterclockwise from right
 DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]); // [!code highlight]
 ```
 :::
+::::
 
 ---
 
 ### 2. Build A Dresser
 
-Create a Dresser with an Entity name and the list of its States, then call `.Build()` to parse and store sprites for all States (and Directions if you have them). The method will report any missing sprites in a single error.
+Create a Dresser with an :Entity: name and the list of its :States:, then call `.Build()` to parse and store sprites for all :States: (and :Directions: if you have them). The method will report any missing sprites in a single error.
 
-States must be strings, matching the State part of your sprite names. This lets you pass the list straight from your state machine (like [`.get_states()`](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states) from [SnowState](https://github.com/sohomsahaun/SnowState)).
+:States: must be :Strings:, matching the :State: part of your sprite names. This lets you pass the list straight from your state machine (like [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states) from [SnowState](https://github.com/sohomsahaun/SnowState)).
 
-Dressers are cached per Entity, so it's safe to build one in every instance's Create event.
+Dressers are cached per :Entity:, so it's safe to build one in every instance's Create event.
 
-:::info State Only
-Use `Dresser` when your sprites don't depend on a Direction. Each State gets one sprite:
+::::info State Only
+Use :Dresser: when your sprites don't depend on a :Direction:. Each :State: gets one sprite:
 
-```js
-// Create event. Finds sprPlayerIdle and sprPlayerRun
+:::code-group
+```js [Create Event]
+// Finds sprPlayerIdle and sprPlayerRun
 sprites = new Dresser("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
 :::
+::::
 
-:::info State + Direction
-Use `Dresser4Dir` for 4 Directions, or `Dresser8Dir` for 8. Each State gets one sprite per Direction:
+::::info State + Direction
+Use :Dresser4Dir: for 4 :Directions:, or :Dresser8Dir: for 8. Each :State: gets one sprite per :Direction::
 
-```js
+:::code-group
+```js [4 Directions]
 // Create event. Finds sprPlayerIdleRight, sprPlayerIdleUp, sprPlayerRunRight...
 sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
+
+```js [8 Directions]
+// Create event. Finds sprPlayerIdleE, sprPlayerIdleNE, sprPlayerRunE...
+sprites = new Dresser8Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]
+```
 :::
+::::
 
 ---
 
 ### 3. Get Sprites
 
-Now that your naming is set up and your Dressers are built, you can ask a Dresser for the sprite of a State whenever you need it. Dresser hands you the sprite so you can apply it however you like, whether that's setting `sprite_index` or drawing it yourself with custom animation code.
+Now that your naming is set up and your Dressers are built, you can ask a Dresser for the sprite of a :State: whenever you need it. Set it as your `sprite_index`, or draw it yourself with custom animation code.
 
-:::info State Only
-```js
-// When the State changes
-sprite_index = sprites.Get(state); // Gets the sprite for the new State // [!code highlight]
-image_index = 0; // Restarts animation
+::::info State Only
+:::code-group
+```js [On State Change]
+// Gets the sprite for the new State and restarts the animation
+sprite_index = sprites.Get(state); // [!code highlight]
+image_index = 0;
 ```
 :::
+::::
 
-:::info State + Direction
-Pass a Direction to `.Get()` along with the State, as an index: `0` to `3` for 4 Directions, or `0` to `7` for 8, counting counterclockwise from right. Use the `DRESSER_4DIR_*` and `DRESSER_8DIR_*` macros to pick one by name:
+::::info State + Direction
+Pass a :Direction: to `.Get()` along with the :State:, as an index: `0` to `3` for 4 :Directions:, or `0` to `7` for 8, counting counterclockwise from right. Use the `DRESSER_4DIR_*` and `DRESSER_8DIR_*` macros to pick one by name:
 
-```js
+:::code-group
+```js [By Index]
 // Create event. Faces down
 dir = DRESSER_4DIR_DOWN;
 
@@ -155,8 +192,15 @@ dir = DRESSER_4DIR_DOWN;
 sprite_index = sprites.Get(state, dir); // [!code highlight]
 ```
 
-The index usually comes from a facing angle, and [`.GetFromAngle()`](/api/dresserDir#getfromangle) snaps any angle to the closest Direction.
+```js [By Angle]
+// Step event. Gets the sprite for the Direction closest to the mouse
+var _angle = point_direction(x, y, mouse_x, mouse_y);
+sprite_index = sprites.GetFromAngle(state, _angle); // [!code highlight]
+```
 :::
+
+The index usually comes from a facing angle. You can calculate it yourself and pass it to `.Get()`, or let :.GetFromAngle(): snap the angle to the closest :Direction: for you.
+::::
 
 ---
 

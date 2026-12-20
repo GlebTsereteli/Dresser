@@ -32,6 +32,7 @@ export default defineConfig({
         items: [
           { text: 'What is Dresser?', link: '/home/whatIsIt' },
           { text: 'Getting Started', link: '/home/gettingStarted' },
+          { text: 'Concepts', link: '/home/concepts' },
         ]
       },
       {
@@ -54,6 +55,7 @@ export default defineConfig({
         items: [
           { text: 'What is Dresser?', link: '/home/whatIsIt' },
           { text: 'Getting Started', link: '/home/gettingStarted' },
+          { text: 'Concepts', link: '/home/concepts' },
         ]
       },
       {
@@ -98,9 +100,28 @@ export default defineConfig({
   markdown: {
     config: (md: MarkdownIt) => {
       const shortcuts: Record<string, string> = {
+        // GameMaker types
+        'Real': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Overview/Data_Types.htm',
+        'String': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Strings/Strings.htm',
+        'Strings': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Strings/Strings.htm',
+        'Array': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Overview/Arrays.htm',
+        'Struct': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Overview/Structs.htm',
+        'Function': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Overview/Script_Functions.htm',
+        'Undefined': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Overview/Data_Types.htm',
+        'Asset.GMSprite': 'https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprites.htm',
+
         // Home
         'Getting Started': '/home/gettingStarted',
         'Installation': '/home/gettingStarted#installation',
+
+        // Concepts
+        'Concepts': '/home/concepts',
+        'Entity': '/home/concepts#entity',
+        'Entities': '/home/concepts#entity',
+        'State': '/home/concepts#state',
+        'States': '/home/concepts#state',
+        'Direction': '/home/concepts#direction',
+        'Directions': '/home/concepts#direction',
 
         // Setup
         'Setup': '/api/setup',
@@ -117,7 +138,7 @@ export default defineConfig({
 
         // Macros
         'Macros': '/api/macros',
-        'Directions': '/api/macros#directions',
+        'Direction Macros': '/api/macros#directions',
         'Config': '/api/config',
         'DRESSER_LOG_ENABLED': '/api/config#dresser-log-enabled',
       }

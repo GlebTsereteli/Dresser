@@ -1,6 +1,6 @@
 # What Is Dresser?
 
-Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each State and Direction. It works for side view, 4/8-directional and overhead games.
+Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each :State: and :Direction:. It works for side view, 4/8-directional and overhead games.
 
 Just like a real-life dresser, the library keeps your sprites organized so you can take the right one when needed. Getting dressed is up to you. That separation is what makes Dresser compatible with any animation setup and state machine.
 
@@ -16,11 +16,11 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 
 ## Features
 
-- **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `s_player_run` or `PlayerRunSprite`), configured once with a [format callback](/api/setup).
-- **State Machine Agnostic**. States are plain string names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all.
-- **State Only And Directional**. :Dresser: for sprites per State (platformers, overhead), [Dresser4Dir and Dresser8Dir](/api/dresserDir) for sprites per State and Direction (top-down, isometric).
-- **Build-Time Validation**. Every missing sprite is reported together in one error per Entity at build time, so you can fix them all in one go.
-- **Fast Lookups**. Everything is resolved at build time, so `.Get()` is a direct lookup with no string building or memory allocation. Sprites are also cached per Entity, so building a Dresser in every instance's Create event only parses them once.
+- **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `spr_player_run` or `PlayerRunSprite`), configured once with a [format callback](/api/setup).
+- **State Machine Agnostic**. :States: are plain :String: names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all.
+- **State Only And Directional**. :Dresser: for sprites per :State: (platformers, overhead), :Dresser4Dir: and :Dresser8Dir: for sprites per :State: and :Direction: (top-down, isometric).
+- **Build-Time Validation**. Every missing sprite is reported together in one error per :Entity: at build time, so you can fix them all in one go.
+- **Fast Lookups**. Everything is resolved at build time, so `.Get()` is a direct lookup with no :String: building or memory allocation. Sprites are also cached per :Entity:, so building a Dresser in every instance's Create event only parses them once.
 
 ## Credits
 
