@@ -39,6 +39,7 @@ export default defineConfig({
         text: 'API',
         activeMatch: '^/api/',
         items: [
+          { text: 'Overview', link: '/api/overview' },
           { text: 'Setup', link: '/api/setup' },
           { text: 'Dresser', link: '/api/dresser' },
           { text: 'Dresser4/8Dir', link: '/api/dresserDir' },
@@ -60,6 +61,7 @@ export default defineConfig({
       },
       {
         text: '💻 API',
+        link: '/api/overview',
         items: [
           { text: 'Setup', link: '/api/setup' },
           { text: 'Dresser', link: '/api/dresser' },
@@ -124,6 +126,7 @@ export default defineConfig({
         'Directions': '/home/concepts#direction',
 
         // Setup
+        'API Overview': '/api/overview',
         'Setup': '/api/setup',
         'DresserSetupFormat()': '/api/setup#dressersetupformat',
         'DresserSetupFormatDir()': '/api/setup#dressersetupformatdir',

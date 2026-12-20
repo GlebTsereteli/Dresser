@@ -206,4 +206,4 @@ The index usually comes from a facing angle. You can calculate it yourself and p
 
 That's it! You now have Dresser up and running. If anything goes wrong, `.Build()` tells you exactly which sprites it couldn't find.
 
-From here, check the API reference for every function and method, starting with :Setup:.
+From here, check the :API Overview: to see everything Dresser can do.

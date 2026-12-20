@@ -16,10 +16,10 @@ hero:
 features:
   - title: Automatic Parsing
     details: Sprites are found by your own naming convention, like sprPlayerRun or spr_player_run, configured with a setup format callback.
-  - title: State Machine Agnostic
-    details: States are plain string names, so Dresser works with SnowState, your own state machine, or no state machine at all.
   - title: States & Directions
     details: One sprite per state for platformers and overhead games, or one per state and direction for 4-directional and 8-directional games.
+  - title: State Machine Agnostic
+    details: States are plain string names, so Dresser works with SnowState, your own state machine, or no state machine at all.
   - title: Build-Time Validation
     details: Every missing sprite is reported together in a single error per entity at build time, so you can find and fix them all in one go.
   - title: Fast Lookups
