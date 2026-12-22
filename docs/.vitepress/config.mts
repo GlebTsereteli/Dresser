@@ -43,7 +43,7 @@ export default defineConfig({
           { text: 'Setup', link: '/api/setup' },
           { text: 'Dresser', link: '/api/dresser' },
           { text: 'Dresser4/8Dir', link: '/api/dresserDir' },
-          { text: 'Macros', link: '/api/macros' },
+          { text: 'Direction Macros', link: '/api/macros' },
           { text: 'Config', link: '/api/config' },
         ]
       },
@@ -66,7 +66,7 @@ export default defineConfig({
           { text: 'Setup', link: '/api/setup' },
           { text: 'Dresser', link: '/api/dresser' },
           { text: 'Dresser4/8Dir', link: '/api/dresserDir' },
-          { text: 'Macros', link: '/api/macros' },
+          { text: 'Direction Macros', link: '/api/macros' },
           { text: 'Config', link: '/api/config' },
         ]
       },
@@ -142,8 +142,7 @@ export default defineConfig({
         '.GetFromAngle()': '/api/dresserDir#getfromangle',
 
         // Macros
-        'Macros': '/api/macros',
-        'Direction Macros': '/api/macros#directions',
+        'Direction Macros': '/api/macros',
         'Config': '/api/config',
         'DRESSER_LOG_ENABLED': '/api/config#dresser-log-enabled',
         'DRESSER_MISSING_LOG': '/api/config#dresser-missing-log',

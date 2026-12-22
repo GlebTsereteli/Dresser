@@ -7,7 +7,7 @@ The Dresser API has five parts:
 - :Setup: functions establish your naming conventions and set the global fallback sprite.
 - :Dresser: stores one sprite per :State:, for characters that don't need a :Direction:.
 - [Dresser4/8Dir](/api/dresserDir) store one sprite per :State: and :Direction:, for 4/8-way characters.
-- :Macros: let you pick a :Direction: by name.
+- :Direction Macros: let you pick a :Direction: by name.
 - :Config: covers library settings.
 
 ## Syntax
