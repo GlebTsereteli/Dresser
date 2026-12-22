@@ -1,0 +1,14 @@
+// feather ignore all
+
+// Classes
+#export Dresser, Dresser4Dir, Dresser8Dir
+
+// Setup
+#export DresserSetupFormat, DresserSetupFallback, DresserSetupFormatDir, DresserSetup4DirNames, DresserSetup8DirNames
+
+// Directions
+#export DRESSER_4DIR_RIGHT, DRESSER_4DIR_UP, DRESSER_4DIR_LEFT, DRESSER_4DIR_DOWN
+#export DRESSER_8DIR_EAST, DRESSER_8DIR_NORTH_EAST, DRESSER_8DIR_NORTH, DRESSER_8DIR_NORTH_WEST, DRESSER_8DIR_WEST, DRESSER_8DIR_SOUTH_WEST, DRESSER_8DIR_SOUTH, DRESSER_8DIR_SOUTH_EAST
+
+// Config
+#export DRESSER_LOG_ENABLED, DRESSER_MISSING_LOG, DRESSER_MISSING_POPUP

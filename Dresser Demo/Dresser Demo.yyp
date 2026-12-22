@@ -78,6 +78,7 @@
     {"id":{"name":"__DresserDir","path":"scripts/__DresserDir/__DresserDir.yy",},},
     {"id":{"name":"__DresserInit","path":"scripts/__DresserInit/__DresserInit.yy",},},
     {"id":{"name":"__DresserMacros","path":"scripts/__DresserMacros/__DresserMacros.yy",},},
+    {"id":{"name":"__DresserPrefabExports","path":"scripts/__DresserPrefabExports/__DresserPrefabExports.yy",},},
     {"id":{"name":"__DresserUtility","path":"scripts/__DresserUtility/__DresserUtility.yy",},},
     {"id":{"name":"Dresser","path":"scripts/Dresser/Dresser.yy",},},
     {"id":{"name":"Dresser4Dir","path":"scripts/Dresser4Dir/Dresser4Dir.yy",},},

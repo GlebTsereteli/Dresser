@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"__DresserPrefabExports",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"__DresserPrefabExports",
+  "parent":{
+    "name":"(System)",
+    "path":"folders/Dresser/(System).yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
