@@ -2,7 +2,8 @@ EVENT_METHODS;
 EVENT_FSM;
 
 // @DRESSER: Resolves sprPlatPlayer<State> sprites for every state, e.g. sprPlatPlayer<Run>
-sprites = new Dresser("PlatPlayer", fsm.GetNames()).Build();
+// Missing sprites are replaced with sprPlatPlayerFallback
+sprites = new Dresser("PlatPlayer", fsm.GetNames()).Fallback(sprPlatPlayerFallback).Build();
 
 runSpeed = 3;
 grav = 0.25;

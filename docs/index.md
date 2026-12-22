@@ -20,8 +20,8 @@ features:
     details: One sprite per state for platformers and overhead games, or one per state and direction for 4-directional and 8-directional games.
   - title: State Machine Agnostic
     details: States are plain string names, so Dresser works with SnowState, your own state machine, or no state machine at all.
-  - title: Build-Time Validation
-    details: Every missing sprite is reported together in a single error per entity at build time, so you can find and fix them all in one go.
+  - title: Sprite Fallbacks
+    details: Missing sprites don't crash your game. They're replaced with a fallback sprite, built-in or your own, and listed in the Output window.
   - title: Fast Lookups
     details: Everything is resolved at build time, so getting a sprite is a direct lookup with no string building or memory allocation at runtime.
   - title: Cached Per Entity

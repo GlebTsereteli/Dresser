@@ -44,7 +44,7 @@ GameMaker's code editors and Feather [don't currently recognize](https://github.
 Turn off **Automatically remove unused assets when compiling** in your **Game Options**.
 
 :::warning
-With this option on, GameMaker removes every sprite that isn't directly mentioned in your project. Dresser finds sprites by building their names as :Strings:, which doesn't count as a mention, so they'd get removed and reported as missing.
+With this option on, GameMaker removes sprites that aren't directly mentioned in your project. Dresser finds sprites by name, which doesn't count, so they'd get removed and Dresser couldn't find them.
 :::
 
 ### Updating
@@ -78,21 +78,21 @@ A good place to call these setup functions is a script asset, since code outside
 Call :DresserSetupFormat(): with a function that takes `entity` and `state` :Strings::
 
 :::code-group
-```js [camelCase]
+```gml [camelCase]
 // Script asset. Names sprites spr<Entity><State>, like sprPlayerRun
 DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr{_entity}{_state}";
 });
 ```
 
-```js [snake_case]
+```gml [snake_case]
 // Script asset. Names sprites spr_<entity>_<state>, like spr_player_run
 DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr_{_entity}_{_state}";
 });
 ```
 
-```js [PascalCase]
+```gml [PascalCase]
 // Script asset. Names sprites <Entity><State>Sprite, like PlayerRunSprite
 DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 	return $"{_entity}{_state}Sprite";
@@ -105,7 +105,7 @@ DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 Call :DresserSetupFormatDir(): with a function that takes `entity`, `state` and `dir` :Strings:. Then set the names of your :Directions:, in counterclockwise order:
 
 :::code-group
-```js [4 Directions]
+```gml [4 Directions]
 // Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunRight
 DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
@@ -115,7 +115,7 @@ DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
 ```
 
-```js [8 Directions]
+```gml [8 Directions]
 // Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunNE
 DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
@@ -127,11 +127,26 @@ DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]); // [!code h
 :::
 ::::
 
+::::details Output Log
+Shown when :DRESSER_LOG_ENABLED: is `true` (default):
+
+:::code-group
+```[State Only]
+[Dresser] DresserSetupFormat(): Format set to "spr<ENTITY><STATE>".
+```
+
+```[State + Direction]
+[Dresser] DresserSetupFormatDir(): Directional format set to "spr<ENTITY><STATE><DIR>".
+[Dresser] DresserSetup4DirNames(): Names set to [ "Right","Up","Left","Down" ].
+```
+:::
+::::
+
 ---
 
 ### 2. Build A Dresser
 
-Create a Dresser with an :Entity: name and the list of its :States:, then call `.Build()` to parse and store sprites for all :States: (and :Directions: if you have them). The method will report any missing sprites in a single error.
+Create a Dresser with an :Entity: name and the list of its :States:, then call `.Build()` to parse and store sprites for all :States: (and :Directions: if you have them).
 
 :States: must be :Strings:, matching the :State: part of your sprite names. This lets you pass the list straight from your state machine (like [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states) from [SnowState](https://github.com/sohomsahaun/SnowState)).
 
@@ -141,7 +156,7 @@ Dressers are cached per :Entity:, so it's safe to build one in every instance's 
 Use :Dresser: when your sprites don't depend on a :Direction:. Each :State: gets one sprite:
 
 :::code-group
-```js [Create Event]
+```gml [Create Event]
 // Finds sprPlayerIdle and sprPlayerRun
 sprites = new Dresser("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
@@ -152,17 +167,23 @@ sprites = new Dresser("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 Use :Dresser4Dir: for 4 :Directions:, or :Dresser8Dir: for 8. Each :State: gets one sprite per :Direction::
 
 :::code-group
-```js [4 Directions]
+```gml [4 Directions]
 // Create event. Finds sprPlayerIdleRight, sprPlayerIdleUp, sprPlayerRunRight...
 sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
 
-```js [8 Directions]
+```gml [8 Directions]
 // Create event. Finds sprPlayerIdleE, sprPlayerIdleNE, sprPlayerRunE...
 sprites = new Dresser8Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
 :::
 ::::
+
+#### Missing Sprites
+
+When Dresser can't find a sprite, it uses a fallback sprite instead and lists the missing one in the Output window. This way your game keeps running, and you can add art as you go.
+
+ℹ️ Use :DresserSetupFallback(): to pick your own global fallback, and [.Fallback()](/api/dresser#fallback) to pick one per Dresser.
 
 ---
 
@@ -172,7 +193,7 @@ Now that your naming is set up and your Dressers are built, you can ask a Dresse
 
 ::::info State Only
 :::code-group
-```js [On State Change]
+```gml [On State Change]
 // Gets the sprite for the new State and restarts the animation
 sprite_index = sprites.Get(state); // [!code highlight]
 image_index = 0;
@@ -184,7 +205,7 @@ image_index = 0;
 Pass a :Direction: to `.Get()` along with the :State:, as an index: `0` to `3` for 4 :Directions:, or `0` to `7` for 8, counting counterclockwise from right. Use the `DRESSER_4DIR_*` and `DRESSER_8DIR_*` macros to pick one by name:
 
 :::code-group
-```js [By Index]
+```gml [By Index]
 // Create event. Faces down
 dir = DRESSER_4DIR_DOWN;
 
@@ -192,7 +213,7 @@ dir = DRESSER_4DIR_DOWN;
 sprite_index = sprites.Get(state, dir); // [!code highlight]
 ```
 
-```js [By Angle]
+```gml [By Angle]
 // Step event. Gets the sprite for the Direction closest to the mouse
 var _angle = point_direction(x, y, mouse_x, mouse_y);
 sprite_index = sprites.GetFromAngle(state, _angle); // [!code highlight]
@@ -204,6 +225,6 @@ The index usually comes from a facing angle. You can calculate it yourself and p
 
 ---
 
-That's it! You now have Dresser up and running. If anything goes wrong, `.Build()` tells you exactly which sprites it couldn't find.
+That's it! You now have Dresser up and running. If you see a crossed-out picture icon instead of your character, check the Output window for missing sprites.
 
 From here, check the :API Overview: to see everything Dresser can do.

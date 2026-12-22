@@ -41,3 +41,33 @@
   border-radius: 6px;
   padding: 4px 10px;
 }
+.vp-doc li.info-line,
+.vp-doc li.warning-line {
+  list-style: none;
+  margin-left: -1.25rem;
+}
+.vp-doc .inline-sprite {
+  display: inline-block;
+  height: 28px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.vp-doc .custom-block.details {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.vp-doc .custom-block.details summary {
+  margin: 0;
+}
+.vp-doc .custom-block.details div[class*='language-'] pre {
+  padding: 8px 0;
+}
+.vp-doc .custom-block.details div[class*='language-'] code {
+  padding: 0 12px;
+}
+.vp-doc .custom-block.details div[class*='language-'] > button.copy {
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+}

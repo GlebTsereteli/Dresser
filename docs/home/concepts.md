@@ -13,12 +13,12 @@ With a naming convention like `spr<Entity><State><Dir>`, the examples above lead
 An Entity is a type of character, like `"Player"` or `"Skeleton"`, or a separately animated part of one, like `"PlayerLegs"`. You pass its name when creating a Dresser, and use the same name in your sprites, like `Player` in `sprPlayerRun`.
 
 :::code-group
-```js [Whole Character]
+```gml [Whole Character]
 // Create event. "Player" is the Entity
 sprites = new Dresser("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
 
-```js [Separate Parts]
+```gml [Separate Parts]
 // Create event. "PlayerBody" and "PlayerLegs" are two Entities
 bodySprites = new Dresser("PlayerBody", ["Idle", "Shoot"]).Build(); // [!code highlight]
 legsSprites = new Dresser("PlayerLegs", ["Idle", "Run"]).Build(); // [!code highlight]
@@ -30,13 +30,13 @@ legsSprites = new Dresser("PlayerLegs", ["Idle", "Run"]).Build(); // [!code high
 A State is something an Entity can be doing, like `"Idle"`, `"Run"` or `"Attack"`. You list all States when creating a Dresser, then pass the current one to `.Get()` to get its sprite.
 
 :::code-group
-```js [Create Event]
+```gml [Create Event]
 // "Idle", "Run" and "Jump" are the States
 sprites = new Dresser("Player", ["Idle", "Run", "Jump"]).Build(); // [!code highlight]
 state = "Idle";
 ```
 
-```js [On State Change]
+```gml [On State Change]
 // Switches to the sprite of the new State
 state = "Run";
 sprite_index = sprites.Get(state); // [!code highlight]
@@ -80,17 +80,17 @@ The index is usually calculated from the movement angle, but you can also pick o
 ---
 
 :::code-group
-```js [Create Event]
+```gml [Create Event]
 // Finds sprPlayerIdleRight, sprPlayerIdleUp, sprPlayerRunRight...
 sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 ```
 
-```js [By Index]
+```gml [By Index]
 // Step event. Gets the sprite for dir, calculated from the movement angle
 sprite_index = sprites.Get(state, dir); // [!code highlight]
 ```
 
-```js [By Angle]
+```gml [By Angle]
 // Step event. Gets the sprite for the Direction closest to the mouse
 var _angle = point_direction(x, y, mouse_x, mouse_y);
 sprite_index = sprites.GetFromAngle(state, _angle); // [!code highlight]

@@ -1,5 +1,7 @@
 // feather ignore all
 
+#region General
+
 /// Sets the callback used to build sprite names for `Dresser()`. Call once at game start, before building sprites.
 /// The callback is called once per state and must return the sprite name, where `entity` is the name passed to `Dresser()` and `state` is one of its states.
 /// - - -
@@ -12,13 +14,35 @@
 /// @url TODO
 function DresserSetupFormat(_callback) {
 	__DRESSER_SETUP_FORMAT;
-	__DresserValidateFormat(_callback("Entity", "State"), _funcName);
-	__DresserSystem().format = _callback;
+	
+	var _result = _callback("<ENTITY>", "<STATE>");
+	__DresserValidateFormat(_result, _funcName);
+	__DresserSystem().__format = _callback;
 	
 	if (DRESSER_LOG_ENABLED) {
-		__DresserLog($"{_funcName}: Format set");
+		__DresserLog($"{_funcName}: Format set to \"{_result}\"");
 	}
 }
+
+/// Sets the global fallback sprite, used in place of missing sprites. Call once at game start, before building sprites.
+/// Can be overridden individually per Dresser via `.Fallback()`. If never set, Dresser uses its own built-in fallback sprite (__DresserFallbackSprite).
+/// 
+/// @param {Asset.GMSprite} sprite The sprite to use in place of missing sprites.
+/// 
+/// @returns {Undefined}
+/// @url TODO
+function DresserSetupFallback(_sprite) {
+	__DRESSER_SETUP;
+	__DresserValidateSprite(_sprite, _funcName);
+	__DresserSystem().__fallback = _sprite;
+	
+	if (DRESSER_LOG_ENABLED) {
+		__DresserLog($"{_funcName}: Fallback set to <{sprite_get_name(_sprite)}>");
+	}
+}
+
+#endregion
+#region Directional
 
 /// Sets the callback used to build sprite names for `Dresser4Dir()` and `Dresser8Dir()`. Call once at game start, before building sprites.
 /// The callback is called once per state and direction and must return the sprite name.
@@ -33,11 +57,13 @@ function DresserSetupFormat(_callback) {
 /// @url TODO
 function DresserSetupFormatDir(_callback) {
 	__DRESSER_SETUP_FORMAT;
-	__DresserValidateFormat(_callback("Entity", "State", "Dir"), _funcName);
-	__DresserSystem().formatDir = _callback;
+	
+	var _result = _callback("<ENTITY>", "<STATE>", "<DIR>");
+	__DresserValidateFormat(_result, _funcName);
+	__DresserSystem().__formatDir = _callback;
 	
 	if (DRESSER_LOG_ENABLED) {
-		__DresserLog($"{_funcName}: Directional format set");
+		__DresserLog($"{_funcName}: Directional format set to \"{_result}\"");
 	}
 }
 
@@ -56,7 +82,7 @@ function DresserSetupFormatDir(_callback) {
 function DresserSetup4DirNames(_names) {
 	__DRESSER_SETUP;
 	__DresserValidateDirNames(_names, 4, _funcName);
-	__DresserSystem().dirNames4 = variable_clone(_names);
+	__DresserSystem().__dirNames4 = variable_clone(_names);
 	
 	if (DRESSER_LOG_ENABLED) {
 		__DresserLog($"{_funcName}: Names set to {_names}");
@@ -78,9 +104,11 @@ function DresserSetup4DirNames(_names) {
 function DresserSetup8DirNames(_names) {
 	__DRESSER_SETUP;
 	__DresserValidateDirNames(_names, 8, _funcName);
-	__DresserSystem().dirNames8 = variable_clone(_names);
+	__DresserSystem().__dirNames8 = variable_clone(_names);
 	
 	if (DRESSER_LOG_ENABLED) {
 		__DresserLog($"{_funcName}: Names set to {_names}");
 	}
 }
+
+#endregion

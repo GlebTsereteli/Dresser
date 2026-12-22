@@ -2,7 +2,8 @@ EVENT_METHODS;
 EVENT_FSM;
 
 // @DRESSER: Resolves sprOverheadPlayer<State> sprites for every state, e.g. sprOverheadPlayer<Reload>
-sprites = new Dresser("OverheadPlayer", fsm.GetNames()).Build();
+// Missing sprites are replaced with sprOverheadPlayerFallback
+sprites = new Dresser("OverheadPlayer", fsm.GetNames()).Fallback(sprOverheadPlayerFallback).Build();
 
 moveSpeed = 9;
 

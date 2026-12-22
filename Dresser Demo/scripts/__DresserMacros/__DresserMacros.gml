@@ -19,8 +19,24 @@ if (not is_callable(_callback)) { \
 }
 
 #endregion
-#region Catch
+#region Shared
 
+// Fallback
+#macro __DRESSER_FALLBACK asset_get_index("__DresserFallbackSprite")
+#macro __DRESSER_GET_FALLBACK (__fallback ?? __DresserSystem().__fallback)
+
+#macro __DRESSER_SET_FALLBACK \
+if (__built) { \
+	if (DRESSER_LOG_ENABLED) { \
+		__DresserLog($"{__GetMessagePrefix()}: Fallback ignored, already built. Call .Fallback() before .Build()"); \
+	} \
+	return self; \
+} \
+__DresserValidateSprite(_sprite, $"{__GetMessagePrefix()}.Fallback()"); \
+__fallback = _sprite; \
+return self;
+
+// Catch
 #macro __DRESSER_CATCH_BUILT \
 if (__built) { \
 	if (DRESSER_LOG_ENABLED) { \
@@ -34,12 +50,17 @@ if (not __built) { \
 	__Error("Called before .Build()."); \
 }
 
-#endregion
-#region Shared
+// Others
+#macro __DRESSER_FIND_SPRITE \
+var _sprite = asset_get_index(_name); \
+if (not sprite_exists(_sprite)) { \
+	array_push(_missing, _name); \
+	_sprite = _fallback; \
+}
 
 #macro __DRESSER_BUILD \
 __DRESSER_CATCH_BUILT; \
-var _cache = __DresserSystem().cache; \
+var _cache = __DresserSystem().__cache; \
 var _key = $"{instanceof(self)}:{__entity}"; \
 var _cached = _cache[$ _key]; \
 if (_cached != undefined) { \
@@ -65,7 +86,10 @@ return variable_clone(__sprites);
 #macro __DRESSER_DIR_GET \
 __DRESSER_CATCH_UNBUILT; \
 var _sprites = __sprites[$ _state]; \
-return ((_sprites == undefined) ? undefined : _sprites[_dir]);
+if (_sprites == undefined) { \
+	__ErrorState(_state); \
+} \
+return _sprites[_dir];
 
 #macro __DRESSER_DIR_GET_FROM_ANGLE \
 var _dir = round(_angle * __dirs / 360) mod __dirs; \
@@ -73,21 +97,5 @@ if (_dir < 0) { \
 	_dir += __dirs; \
 } \
 return Get(_state, _dir);
-
-#endregion
-#region Misc
-
-#macro __DRESSER_FIND_SPRITE \
-var _sprite = asset_get_index(_name); \
-if (not sprite_exists(_sprite)) { \
-	array_push(_missing, _name); \
-	_sprite = undefined; \
-}
-
-#macro __DRESSER_REPORT_MISSING \
-var _missingN = array_length(_missing); \
-if (_missingN > 0) { \
-	__Error($"Missing sprite{(_missingN > 1) ? "s" : ""}:\n- " + string_join_ext("\n- ", _missing)); \
-}
 
 #endregion

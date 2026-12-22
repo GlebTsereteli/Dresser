@@ -4,7 +4,7 @@
 
 The Dresser API has five parts:
 
-- :Setup: functions establish your naming conventions.
+- :Setup: functions establish your naming conventions and set the global fallback sprite.
 - :Dresser: stores one sprite per :State:, for characters that don't need a :Direction:.
 - [Dresser4/8Dir](/api/dresserDir) store one sprite per :State: and :Direction:, for 4/8-way characters.
 - :Macros: let you pick a :Direction: by name.
@@ -16,8 +16,10 @@ Setup functions are global and called once at game start. Everything else happen
 
 We create one with `new`, call `.Build()` to parse its sprites, and then use getters like `.Get()` and :.GetFromAngle(): to retrieve them.
 
+Dressers use a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface), so you can chain `.Fallback()` and `.Build()` calls.
+
 :::code-group
-```js [State Only]
+```gml [State Only]
 // Script asset. Establishes the naming convention
 DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr{_entity}{_state}";
@@ -30,7 +32,7 @@ sprites = new Dresser("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 sprite_index = sprites.Get("Run"); // [!code highlight]
 ```
 
-```js [State + Direction]
+```gml [State + Direction]
 // Script asset. Establishes the naming convention
 DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";

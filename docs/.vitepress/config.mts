@@ -100,6 +100,7 @@ export default defineConfig({
   },
 
   markdown: {
+    languageAlias: { gml: 'js' },
     config: (md: MarkdownIt) => {
       const shortcuts: Record<string, string> = {
         // GameMaker types
@@ -132,6 +133,7 @@ export default defineConfig({
         'DresserSetupFormatDir()': '/api/setup#dressersetupformatdir',
         'DresserSetup4DirNames()': '/api/setup#dressersetup4dirnames',
         'DresserSetup8DirNames()': '/api/setup#dressersetup8dirnames',
+        'DresserSetupFallback()': '/api/setup#dressersetupfallback',
 
         // Classes
         'Dresser': '/api/dresser',
@@ -144,6 +146,8 @@ export default defineConfig({
         'Direction Macros': '/api/macros#directions',
         'Config': '/api/config',
         'DRESSER_LOG_ENABLED': '/api/config#dresser-log-enabled',
+        'DRESSER_MISSING_LOG': '/api/config#dresser-missing-log',
+        'DRESSER_MISSING_POPUP': '/api/config#dresser-missing-popup',
       }
 
       md.inline.ruler.before('link', 'shortcuts', (state, silent) => {
@@ -163,19 +167,26 @@ export default defineConfig({
         return false
       })
 
-      // Adds the "warning-line" class to lines and list items starting with ⚠️
-      // Styled in custom.css
-      md.core.ruler.push("warning_lines", (state) => {
+      md.core.ruler.push("emoji_lines", (state) => {
+        const classes = {
+          "ℹ️": "info-line",
+          "⚠️": "warning-line",
+        };
         const tokens = state.tokens;
         for (let i = 1; i < tokens.length; i++) {
           const paragraph = tokens[i - 1];
-          if ((paragraph.type !== "paragraph_open") || !tokens[i].content.startsWith("⚠️")) {
+          if (paragraph.type !== "paragraph_open") {
+            continue;
+          }
+
+          const emoji = Object.keys(classes).find((key) => tokens[i].content.startsWith(key));
+          if (!emoji) {
             continue;
           }
 
           const item = tokens[i - 2];
           const target = item?.type === "list_item_open" ? item : paragraph;
-          target.attrJoin("class", "warning-line");
+          target.attrJoin("class", classes[emoji]);
         }
       });
     }

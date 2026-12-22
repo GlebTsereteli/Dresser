@@ -11,10 +11,22 @@
 /// @returns {Struct.Dresser8Dir}
 /// @url TODO
 function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) constructor {
-	/// Parses sprites for all states and directions. Errors with a list of every missing sprite.
+	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetupFallback()`.
+	/// Must be called before `.Build()`.
+	/// 
+	/// @param {Asset.GMSprite} sprite The sprite to use in place of missing sprites.
+	/// 
+	/// @returns {Struct.Dresser8Dir}
+	/// @self Dresser8Dir
+	/// @url TODO
+	static Fallback = function(_sprite) {
+		__DRESSER_SET_FALLBACK;
+	};
+	
+	/// Parses sprites for all states and directions. Missing sprites are replaced with the fallback sprite and logged.
 	/// Must be called before getting any sprites.
 	/// - - -
-	/// Definitions are cached by entity: later builds for the same entity skip parsing and return the first built definition.
+	/// Dressers are cached by entity. Later builds for the same entity skip parsing and reuse the first one's sprites.
 	/// 
 	/// @returns {Struct.Dresser8Dir}
 	/// @self Dresser8Dir
@@ -23,26 +35,26 @@ function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) const
 		__DRESSER_BUILD;
 	};
 	
-	/// Returns the sprite for the given state and direction, or `undefined` if the state is unknown.
+	/// Returns the sprite for the given state and direction. Errors if the state is unknown.
 	/// See the `DRESSER_8DIR_*` macros for named direction values.
 	/// 
 	/// @param {String} state The state to get the sprite for.
 	/// @param {Real} dir The direction index to get the sprite for. Must be in the `0-7` range.
 	/// 
-	/// @returns {Asset.GMSprite, Undefined}
+	/// @returns {Asset.GMSprite}
 	/// @self Dresser8Dir
 	/// @url TODO
 	static Get = function(_state, _dir) {
 		__DRESSER_DIR_GET;
 	};
 	
-	/// Returns the sprite for the given state and the direction closest to the given angle, or `undefined` if the state is unknown.
+	/// Returns the sprite for the given state and the direction closest to the given angle. Errors if the state is unknown.
 	/// Angles follow the `DRESSER_8DIR_*` layout: `0` is east, increasing counterclockwise.
 	/// 
 	/// @param {String} state The state to get the sprite for.
 	/// @param {Real} angle The angle in degrees to find the closest direction for.
 	/// 
-	/// @returns {Asset.GMSprite, Undefined}
+	/// @returns {Asset.GMSprite}
 	/// @self Dresser8Dir
 	/// @url TODO
 	static GetFromAngle = function(_state, _angle) {

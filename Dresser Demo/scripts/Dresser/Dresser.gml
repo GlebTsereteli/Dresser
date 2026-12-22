@@ -11,10 +11,22 @@
 /// @returns {Struct.Dresser}
 /// @url TODO
 function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
-	/// Parses sprites for all states. Errors with a list of every missing sprite.
+	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetupFallback()`.
+	/// Must be called before `.Build()`.
+	/// 
+	/// @param {Asset.GMSprite} sprite The sprite to use in place of missing sprites.
+	/// 
+	/// @returns {Struct.Dresser}
+	/// @self Dresser
+	/// @url TODO
+	static Fallback = function(_sprite) {
+		__DRESSER_SET_FALLBACK;
+	};
+	
+	/// Parses sprites for all states. Missing sprites are replaced with the fallback sprite and logged.
 	/// Must be called before getting any sprites.
 	/// - - -
-	/// Definitions are cached by entity: later builds for the same entity skip parsing and return the first built definition.
+	/// Dressers are cached by entity. Later builds for the same entity skip parsing and reuse the first one's sprites.
 	/// 
 	/// @returns {Struct.Dresser}
 	/// @self Dresser
@@ -23,17 +35,22 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 		__DRESSER_BUILD;
 	};
 	
-	/// Returns the sprite for the given state, or `undefined` if the state is unknown.
+	/// Returns the sprite for the given state. Errors if the state is unknown.
 	/// 
 	/// @param {String} state The state to get the sprite for.
 	/// 
-	/// @returns {Asset.GMSprite, Undefined}
+	/// @returns {Asset.GMSprite}
 	/// @self Dresser
 	/// @url TODO
 	static Get = function(_state) {
 		__DRESSER_CATCH_UNBUILT;
 		
-		return __sprites[$ _state];
+		var _sprite = __sprites[$ _state];
+		if (_sprite == undefined) {
+			__ErrorState(_state);
+		}
+		
+		return _sprite;
 	};
 	
 	/// Returns a struct of all parsed sprites, keyed by state. The returned struct is a copy, so it is safe to modify.
@@ -49,22 +66,21 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	
 	/// @ignore
 	static __Parse = function() {
-		var _format = __DresserSystem().format;
+		var _format = __DresserSystem().__format;
 		if (_format == undefined) {
 			__Error("No sprite name format set. Call DresserSetupFormat() before building.");
 		}
 		
+		var _fallback = __DRESSER_GET_FALLBACK;
 		var _missing = [];
 		var _i = 0; repeat (array_length(__states)) {
 			var _state = __states[_i++];
 			var _name = _format(__entity, _state);
 			__DRESSER_FIND_SPRITE;
-			if (_sprite != undefined) {
-				__sprites[$ _state] = _sprite;
-			}
+			__sprites[$ _state] = _sprite;
 		}
 		
-		__DRESSER_REPORT_MISSING;
+		__ReportMissing(_missing, _fallback);
 	};
 	
 	#endregion

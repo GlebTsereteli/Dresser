@@ -2,7 +2,8 @@ EVENT_METHODS;
 EVENT_FSM;
 
 // @DRESSER: 8-directional definition. Resolves spr8DPlayer<State><Dir> sprites for every state + direction combination, e.g. spr8DPlayer<Run><NE>
-sprites = new Dresser8Dir("8DPlayer", fsm.GetNames()).Build();
+// Missing sprites are replaced with spr8DPlayerFallback
+sprites = new Dresser8Dir("8DPlayer", fsm.GetNames()).Fallback(spr8DPlayerFallback).Build();
 
 walkSpeed = 4.5;
 
