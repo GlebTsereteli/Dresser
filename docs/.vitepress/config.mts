@@ -137,8 +137,8 @@ export default defineConfig({
 
         // Classes
         'Dresser': '/api/dresser',
-        'Dresser4Dir': '/api/dresserDir',
-        'Dresser8Dir': '/api/dresserDir',
+        'Dresser4Dir': '/api/dresserDir#constructors',
+        'Dresser8Dir': '/api/dresserDir#constructors',
         '.GetFromAngle()': '/api/dresserDir#getfromangle',
 
         // Macros

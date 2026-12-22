@@ -4,7 +4,7 @@ This page covers the macros that configure Dresser behaviors.
 
 ## Configuring
 
-To change a macro, override it anywhere in your project:
+Override a macro anywhere in your project to change it:
 
 :::code-group
 ```gml [Script Asset]

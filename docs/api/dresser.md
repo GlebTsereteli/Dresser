@@ -1,22 +1,22 @@
 # Dresser
 
+This page covers the `Dresser` constructor and its methods.
+
 ## Overview
 
-This section covers the `Dresser` constructor and its methods.
+A Dresser stores one sprite per :State:. It's made for characters whose sprites don't depend on a :Direction:, like in platformers or overhead shooters.
 
-A Dresser stores one sprite per :State:. It's made for characters whose sprites don't depend on a :Direction:, like in side-view or rotated top-down games.
+Create one with [Dresser()](#constructor), then call [.Build()](#build) to find its sprites. Get sprites during gameplay with [.Get()](#get), or all of them at once with [.GetAll()](#getall).
 
-- [Dresser()](#constructor) creates a Dresser for an :Entity: and its :States:.
-- [.Fallback()](#fallback) sets the sprite to use in place of missing ones.
-- [.Build()](#build) finds and stores sprites for all :States:.
-- [.Get()](#get) returns the sprite for a :State:.
-- [.GetAll()](#getall) returns all sprites keyed by :State:.
+ℹ️ See this in action in the **Platformer** and **Overhead** [demos](https://github.com/glebtsereteli/Dresser/releases/latest/).
 
 ## `Dresser()` {#constructor}
 
 > `new Dresser(entity, states)` ➜ :Struct:.:Dresser:
 
-Creates a Dresser for the given :Entity: and :States:. Call [.Build()](#build) right after the constructor to find its sprites.
+Creates a Dresser for the given :Entity: and :States:.
+
+Call [.Build()](#build) right after the constructor to find its sprites.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Creates a Dresser for the given :Entity: and :States:. Call [.Build()](#build) r
 
 :::code-group
 ```gml [General]
-// Create event. Creates and builds a Dresser for player sprites
+// Create event. Creates a Dresser for the player's three States
 sprites = new Dresser("Player", ["Idle", "Run", "Jump"]).Build(); // [!code highlight]
 ```
 
@@ -47,13 +47,13 @@ sprites = new Dresser("Player", fsm.get_states()).Build(); // [!code highlight]
 ```
 :::
 
-## Methods
+## Building
 
 ### `.Fallback()`
 
 > `dresser.Fallback(sprite)` ➜ :Struct:.:Dresser:
 
-Sets the sprite to use for :States: with a missing sprite, instead of the global one set with :DresserSetupFallback():.
+Overrides the global :DresserSetupFallback(): sprite for this Dresser. You only need this if one Dresser should use a different fallback.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -61,13 +61,13 @@ Sets the sprite to use for :States: with a missing sprite, instead of the global
 
 :::code-group
 ```gml [Create Event]
-// Uses sprPlayerIdle for every State that doesn't have a sprite yet
+// Uses sprPlayerIdle wherever a sprite doesn't exist yet
 var _states = ["Idle", "Run", "Jump"];
 sprites = new Dresser("Player", _states).Fallback(sprPlayerIdle).Build(); // [!code highlight]
 ```
 :::
 
-⚠️ Call this before [.Build()](#build).
+⚠️ If you use `.Fallback()`, call it before [.Build()](#build).
 
 ---
 
@@ -75,10 +75,10 @@ sprites = new Dresser("Player", _states).Fallback(sprPlayerIdle).Build(); // [!c
 
 > `dresser.Build()` ➜ :Struct:.:Dresser:
 
-Finds and stores a sprite for every :State:, using the :DresserSetupFormat(): callback to build sprite names. Call it once before fetching sprites with [.Get()](#get) or [.GetAll()](#getall).
+Finds and stores a sprite for every :State:, using the :DresserSetupFormat(): callback to build sprite names.
 
-- ℹ️ Dressers are cached per :Entity:. The first one built decides the sprites, :States: and [fallback](#fallback), and later ones reuse them.
-- ℹ️ Missing sprites are replaced with the [fallback](#fallback) and listed in the Output window.
+- Dressers are cached per :Entity:. The first one built decides the sprites, :States: and [fallback](#fallback), and later ones reuse them.
+- Missing sprites are replaced with the [fallback](#fallback) and listed in the Output window.
 
 :::code-group
 ```gml [Create Event]
@@ -95,9 +95,9 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 ```
 :::
 
-⚠️ Call :DresserSetupFormat(): before building Dressers.
+⚠️ Before building, call :DresserSetupFormat():.
 
----
+## Getters
 
 ### `.Get()`
 
@@ -127,6 +127,17 @@ image_index = 0;
 > `dresser.GetAll()` ➜ :Struct: of :Asset.GMSprite:
 
 Returns a cloned :Struct: of all sprites keyed by :State:.
+
+:::code-group
+```gml [Returned Struct]
+{
+	Idle: sprPlayerIdle,
+	Run: sprPlayerRun,
+	Jump: sprPlayerJump,
+	// More States...
+}
+```
+:::
 
 :::code-group
 ```gml [Create Event]

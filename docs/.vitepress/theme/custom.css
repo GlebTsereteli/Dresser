@@ -36,10 +36,33 @@
 .vp-doc .side-by-side table {
   margin: 0;
 }
+.vp-doc p.info-line {
+  background-color: rgba(59, 130, 246, 0.18);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
 .vp-doc .warning-line {
   background-color: var(--vp-c-warning-soft);
   border-radius: 6px;
   padding: 4px 10px;
+}
+.vp-doc .custom-block.warning {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: inherit;
+}
+.vp-doc .custom-block.warning a {
+  color: var(--vp-c-brand-1);
+}
+.vp-doc .custom-block.warning a:hover {
+  color: var(--vp-c-brand-2);
+}
+.vp-doc .custom-block.warning ul {
+  margin: 4px 0 0;
+}
+.vp-doc .custom-block.warning li + li {
+  margin-top: 2px;
 }
 .vp-doc li.info-line,
 .vp-doc li.warning-line {

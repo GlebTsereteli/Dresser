@@ -65,17 +65,17 @@ In code, a Direction is an index. It starts at `0` for right (or east) and goes 
 | Index | :Dresser8Dir: | Angle |
 | --- | --- | --- |
 | `0` | East | 0° |
-| `1` | North East | 45° |
+| `1` | North-East | 45° |
 | `2` | North | 90° |
-| `3` | North West | 135° |
+| `3` | North-West | 135° |
 | `4` | West | 180° |
-| `5` | South West | 225° |
+| `5` | South-West | 225° |
 | `6` | South | 270° |
-| `7` | South East | 315° |
+| `7` | South-East | 315° |
 
 </div>
 
-The index is usually calculated from the movement angle, but you can also pick one by name with the :Direction Macros: (like `DRESSER_4DIR_UP`) for default values or any other custom logic. If you have an angle, :.GetFromAngle(): finds the closest Direction for you.
+The index is usually calculated from the movement angle, but you can also pick one by name with the :Direction Macros: (like `DRESSER_4DIR_UP`) for default values or any other custom logic. Use :.GetFromAngle(): to get the sprite for the Direction closest to an angle.
 
 ---
 

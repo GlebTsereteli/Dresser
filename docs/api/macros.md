@@ -49,7 +49,7 @@ Names in :DresserSetup8DirNames(): must follow the same order.
 sprites = new Dresser8Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]
 
 state = "Idle";
-dir = DRESSER_8DIR_SOUTH_EAST; // Starts the player facing south east [!code highlight]
+dir = DRESSER_8DIR_SOUTH_EAST; // Starts the player facing south-east [!code highlight]
 sprite_index = sprites.Get(state, dir); // [!code highlight]
 ```
 :::
