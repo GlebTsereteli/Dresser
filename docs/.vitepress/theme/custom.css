@@ -36,3 +36,8 @@
 .vp-doc .side-by-side table {
   margin: 0;
 }
+.vp-doc .warning-line {
+  background-color: var(--vp-c-warning-soft);
+  border-radius: 6px;
+  padding: 4px 10px;
+}

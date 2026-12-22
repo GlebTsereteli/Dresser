@@ -12,6 +12,7 @@
 /// @url TODO
 function DresserSetupFormat(_callback) {
 	__DRESSER_SETUP_FORMAT;
+	__DresserValidateFormat(_callback("Entity", "State"), _funcName);
 	__DresserSystem().format = _callback;
 	
 	if (DRESSER_LOG_ENABLED) {
@@ -32,6 +33,7 @@ function DresserSetupFormat(_callback) {
 /// @url TODO
 function DresserSetupFormatDir(_callback) {
 	__DRESSER_SETUP_FORMAT;
+	__DresserValidateFormat(_callback("Entity", "State", "Dir"), _funcName);
 	__DresserSystem().formatDir = _callback;
 	
 	if (DRESSER_LOG_ENABLED) {
@@ -43,7 +45,8 @@ function DresserSetupFormatDir(_callback) {
 /// Names are passed to the `DresserSetupFormatDir()` callback and must be unique.
 /// - - -
 /// Common options, in index order:
-/// - Compass: `East`, `North`, `West`, `South`
+/// - Compass short: `E`, `N`, `W`, `S`
+/// - Compass long: `East`, `North`, `West`, `South`
 /// - Directional: `Right`, `Up`, `Left`, `Down`
 /// 
 /// @param {Array<String>} names The `4` direction names, in `DRESSER_4DIR_*` index order.
@@ -52,7 +55,8 @@ function DresserSetupFormatDir(_callback) {
 /// @url TODO
 function DresserSetup4DirNames(_names) {
 	__DRESSER_SETUP;
-	__DresserSystem().dirNames4 = __DresserValidateDirNames(_names, 4, _funcName);
+	__DresserValidateDirNames(_names, 4, _funcName);
+	__DresserSystem().dirNames4 = variable_clone(_names);
 	
 	if (DRESSER_LOG_ENABLED) {
 		__DresserLog($"{_funcName}: Names set to {_names}");
@@ -63,7 +67,8 @@ function DresserSetup4DirNames(_names) {
 /// Names are passed to the `DresserSetupFormatDir()` callback and must be unique.
 /// - - -
 /// Common options, in index order:
-/// - Compass: `East`, `NorthEast`, `North`, `NorthWest`, `West`, `SouthWest`, `South`, `SouthEast`
+/// - Compass short: `E`, `NE`, `N`, `NW`, `W`, `SW`, `S`, `SE`
+/// - Compass long: `East`, `NorthEast`, `North`, `NorthWest`, `West`, `SouthWest`, `South`, `SouthEast`
 /// - Directional: `Right`, `UpRight`, `Up`, `UpLeft`, `Left`, `DownLeft`, `Down`, `DownRight`
 /// 
 /// @param {Array<String>} names The `8` direction names, in `DRESSER_8DIR_*` index order.
@@ -72,7 +77,8 @@ function DresserSetup4DirNames(_names) {
 /// @url TODO
 function DresserSetup8DirNames(_names) {
 	__DRESSER_SETUP;
-	__DresserSystem().dirNames8 = __DresserValidateDirNames(_names, 8, _funcName);
+	__DresserValidateDirNames(_names, 8, _funcName);
+	__DresserSystem().dirNames8 = variable_clone(_names);
 	
 	if (DRESSER_LOG_ENABLED) {
 		__DresserLog($"{_funcName}: Names set to {_names}");

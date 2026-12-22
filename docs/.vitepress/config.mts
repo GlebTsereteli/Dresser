@@ -162,6 +162,22 @@ export default defineConfig({
         }
         return false
       })
+
+      // Adds the "warning-line" class to lines and list items starting with ⚠️
+      // Styled in custom.css
+      md.core.ruler.push("warning_lines", (state) => {
+        const tokens = state.tokens;
+        for (let i = 1; i < tokens.length; i++) {
+          const paragraph = tokens[i - 1];
+          if ((paragraph.type !== "paragraph_open") || !tokens[i].content.startsWith("⚠️")) {
+            continue;
+          }
+
+          const item = tokens[i - 2];
+          const target = item?.type === "list_item_open" ? item : paragraph;
+          target.attrJoin("class", "warning-line");
+        }
+      });
     }
   },
 })

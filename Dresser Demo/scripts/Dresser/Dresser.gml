@@ -54,10 +54,9 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 			__Error("No sprite name format set. Call DresserSetupFormat() before building.");
 		}
 		
-		var _errors = [];
+		var _missing = [];
 		var _i = 0; repeat (array_length(__states)) {
 			var _state = __states[_i++];
-			var _label = _state;
 			var _name = _format(__entity, _state);
 			__DRESSER_FIND_SPRITE;
 			if (_sprite != undefined) {
@@ -65,7 +64,7 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 			}
 		}
 		
-		__DRESSER_REPORT_ERRORS;
+		__DRESSER_REPORT_MISSING;
 	};
 	
 	#endregion

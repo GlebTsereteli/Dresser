@@ -15,7 +15,7 @@ static _funcName = string_replace(_GMFUNCTION_, "gml_Script_", "") + "()";
 #macro __DRESSER_SETUP_FORMAT \
 __DRESSER_SETUP; \
 if (not is_callable(_callback)) { \
-	__DresserError($"{_funcName}: Expected a function, got {_callback}."); \
+	__DresserErrorExpected(_funcName, "a function", _callback); \
 }
 
 #endregion
@@ -78,22 +78,16 @@ return Get(_state, _dir);
 #region Misc
 
 #macro __DRESSER_FIND_SPRITE \
-var _sprite = undefined; \
-var _type = asset_get_type(_name); \
-if (_type == asset_unknown) { \
-	array_push(_errors, $"{_label}: \"{_name}\" not found."); \
-} \
-else if (_type != asset_sprite) { \
-	array_push(_errors, $"{_label}: \"{_name}\" is not a sprite."); \
-} \
-else { \
-	_sprite = asset_get_index(_name); \
+var _sprite = asset_get_index(_name); \
+if (not sprite_exists(_sprite)) { \
+	array_push(_missing, _name); \
+	_sprite = undefined; \
 }
 
-#macro __DRESSER_REPORT_ERRORS \
-var _errorsN = array_length(_errors); \
-if (_errorsN > 0) { \
-	__Error($"{_errorsN} sprite issue{(_errorsN > 1) ? "s" : ""}:\n- " + string_join_ext("\n- ", _errors)); \
+#macro __DRESSER_REPORT_MISSING \
+var _missingN = array_length(_missing); \
+if (_missingN > 0) { \
+	__Error($"Missing sprite{(_missingN > 1) ? "s" : ""}:\n- " + string_join_ext("\n- ", _missing)); \
 }
 
 #endregion

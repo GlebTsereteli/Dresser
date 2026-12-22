@@ -17,13 +17,12 @@ function __DresserDir(_entity, _states, _dirs) : __Dresser(_entity, _states) con
 			__Error($"No {__dirs}dir direction names set. Call DresserSetup{__dirs}DirNames() before building.");
 		}
 		
-		var _errors = [];
+		var _missing = [];
 		var _i = 0; repeat (array_length(__states)) {
 			var _state = __states[_i++];
 			var _sprites = array_create(__dirs, undefined);
 			
 			var _j = 0; repeat (__dirs) {
-				var _label = $"{_state} {_names[_j]}";
 				var _name = _format(__entity, _state, _names[_j]);
 				__DRESSER_FIND_SPRITE;
 				_sprites[_j++] = _sprite;
@@ -32,7 +31,7 @@ function __DresserDir(_entity, _states, _dirs) : __Dresser(_entity, _states) con
 			__sprites[$ _state] = _sprites;
 		}
 		
-		__DRESSER_REPORT_ERRORS;
+		__DRESSER_REPORT_MISSING;
 	};
 	
 	#endregion
