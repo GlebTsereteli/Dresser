@@ -9,7 +9,7 @@
 /// @param {Array<String>} states The state names to parse sprites for.
 /// 
 /// @returns {Struct.Dresser8Dir}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#constructors
 function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) constructor {
 	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetupFallback()`.
 	/// Must be called before `.Build()`.
@@ -18,7 +18,7 @@ function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) const
 	/// 
 	/// @returns {Struct.Dresser8Dir}
 	/// @self Dresser8Dir
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#fallback
 	static Fallback = function(_sprite) {
 		__DRESSER_SET_FALLBACK;
 	};
@@ -30,7 +30,7 @@ function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) const
 	/// 
 	/// @returns {Struct.Dresser8Dir}
 	/// @self Dresser8Dir
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#build
 	static Build = function() {
 		__DRESSER_BUILD;
 	};
@@ -43,7 +43,7 @@ function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) const
 	/// 
 	/// @returns {Asset.GMSprite}
 	/// @self Dresser8Dir
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#get
 	static Get = function(_state, _dir) {
 		__DRESSER_DIR_GET;
 	};
@@ -56,7 +56,7 @@ function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) const
 	/// 
 	/// @returns {Asset.GMSprite}
 	/// @self Dresser8Dir
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#getfromangle
 	static GetFromAngle = function(_state, _angle) {
 		__DRESSER_DIR_GET_FROM_ANGLE;
 	};
@@ -66,7 +66,7 @@ function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) const
 	/// 
 	/// @returns {Struct<Array<Asset.GMSprite>>}
 	/// @self Dresser8Dir
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#getall
 	static GetAll = function() {
 		__DRESSER_GET_ALL;
 	};

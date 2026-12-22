@@ -9,7 +9,7 @@
 /// @param {Array<String>} states The state names to parse sprites for.
 /// 
 /// @returns {Struct.Dresser}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/dresser#constructor
 function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetupFallback()`.
 	/// Must be called before `.Build()`.
@@ -18,7 +18,7 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	/// 
 	/// @returns {Struct.Dresser}
 	/// @self Dresser
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresser#fallback
 	static Fallback = function(_sprite) {
 		__DRESSER_SET_FALLBACK;
 	};
@@ -30,7 +30,7 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	/// 
 	/// @returns {Struct.Dresser}
 	/// @self Dresser
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresser#build
 	static Build = function() {
 		__DRESSER_BUILD;
 	};
@@ -41,7 +41,7 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	/// 
 	/// @returns {Asset.GMSprite}
 	/// @self Dresser
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresser#get
 	static Get = function(_state) {
 		__DRESSER_CATCH_UNBUILT;
 		
@@ -57,7 +57,7 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	/// 
 	/// @returns {Struct<Asset.GMSprite>}
 	/// @self Dresser
-	/// @url TODO
+	/// @url https://glebtsereteli.github.io/Dresser/api/dresser#getall
 	static GetAll = function() {
 		__DRESSER_GET_ALL;
 	};

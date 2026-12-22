@@ -1,4 +1,5 @@
 // feather ignore all
+// Docs: https://glebtsereteli.github.io/Dresser/api/macros
 
 // Direction indices for Dresser4Dir().
 // Indices run counterclockwise from Right in 90° steps, and match the order of the names set with DresserSetup4DirNames().

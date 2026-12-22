@@ -11,7 +11,7 @@
 /// @param {Function} callback The function to build sprite names with. Format: `function(entity, state)`, must return a `String`.
 /// 
 /// @returns {Undefined}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/setup#dressersetupformat
 function DresserSetupFormat(_callback) {
 	__DRESSER_SETUP_FORMAT;
 	
@@ -30,7 +30,7 @@ function DresserSetupFormat(_callback) {
 /// @param {Asset.GMSprite} sprite The sprite to use in place of missing sprites.
 /// 
 /// @returns {Undefined}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/setup#dressersetupfallback
 function DresserSetupFallback(_sprite) {
 	__DRESSER_SETUP;
 	__DresserValidateSprite(_sprite, _funcName);
@@ -54,7 +54,7 @@ function DresserSetupFallback(_sprite) {
 /// @param {Function} callback The function to build sprite names with. Format: `function(entity, state, dir)`, must return a `String`.
 /// 
 /// @returns {Undefined}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/setup#dressersetupformatdir
 function DresserSetupFormatDir(_callback) {
 	__DRESSER_SETUP_FORMAT;
 	
@@ -78,7 +78,7 @@ function DresserSetupFormatDir(_callback) {
 /// @param {Array<String>} names The `4` direction names, in `DRESSER_4DIR_*` index order.
 /// 
 /// @returns {Undefined}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/setup#dressersetup4dirnames
 function DresserSetup4DirNames(_names) {
 	__DRESSER_SETUP;
 	__DresserValidateDirNames(_names, 4, _funcName);
@@ -100,7 +100,7 @@ function DresserSetup4DirNames(_names) {
 /// @param {Array<String>} names The `8` direction names, in `DRESSER_8DIR_*` index order.
 /// 
 /// @returns {Undefined}
-/// @url TODO
+/// @url https://glebtsereteli.github.io/Dresser/api/setup#dressersetup8dirnames
 function DresserSetup8DirNames(_names) {
 	__DRESSER_SETUP;
 	__DresserValidateDirNames(_names, 8, _funcName);
