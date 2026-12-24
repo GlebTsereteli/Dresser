@@ -1,11 +1,11 @@
 <h1 align="center">Dresser v1.0.0</h1>
 <p align="center">
-  Sprite logistics for <a href="https://releases.gamemaker.io/release-notes/2026/1"> GameMaker LTS 2026.1</a>
+  Sprite logistics for <a href="https://releases.gamemaker.io/release-notes/2026/1"> GameMaker LTS 2026.1.1</a>
 </p>
 
 <br/>
 
-Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention, stores them, and serves up the right one for each state and direction. It works for side view, 4/8-directional and overhead games.
+Dresser is a [Free and Open Source](https://en.wikipedia.org/wiki/Free_and_open-source_software) GameMaker library that parses your character sprites automatically by naming convention and serves up the right one for each state and direction. It works for side view, 4/8-directional and overhead games.
 
 Just like a real-life dresser, the library keeps your sprites organized so you can take the right one when needed. Getting dressed is up to you, and so is animating your sprites. That separation is what makes Dresser compatible with any animation setup and state machine.
 

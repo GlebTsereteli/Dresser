@@ -42,9 +42,7 @@
     {"$GMFolder":"","%Name":"(System)","folderPath":"folders/Dresser/(System).yy","name":"(System)","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Classes","folderPath":"folders/Dresser/Classes.yy","name":"Classes","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
-  "ForcedPrefabProjectReferences":[
-    {"link":"io.gamemaker.sdfshaders-1.0.0","name":"io.gamemaker.sdfshaders-1.0.0","path":"io.gamemaker.sdfshaders-1.0.0.yyp",},
-  ],
+  "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"Dresser License.txt","CopyToMask":-1,"filePath":"datafiles","name":"Dresser License.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],

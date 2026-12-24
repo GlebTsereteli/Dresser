@@ -4,7 +4,7 @@ demos = [
 	new Demo("Platformer", {
 		roomRef: rmPlat,
 		viewH: 436,
-		info: "A side-view platformer character with one sprite per state.\nDresser picks the sprite, the player mirrors it to face left.",
+		info: "A side-view platformer character with one sprite per state.\nDresser picks the sprite, the player makes it face left or right.",
 		controls: ["Run [A/D]", "Jump [W/SPACE] (hold to jump higher)", "Drop from ledge / Slide faster [S]"],
 		readouts: [
 			new DemoReadout("Player", objPlatPlayer, 63, function(_player) {
