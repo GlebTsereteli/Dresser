@@ -8,7 +8,7 @@ Usually you'd calculate the :Direction: from the movement angle, or let :.GetFro
 
 :Direction: indices for :Dresser4Dir:, going counterclockwise from right in 90° steps.
 
-Names in :DresserSetup4DirNames(): must follow the same order.
+Names in :DresserSet4DirNames(): must follow the same order.
 
 | Macro | Index | Angle |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ sprite_index = sprites.Get(state, dir); // [!code highlight]
 
 :Direction: indices for :Dresser8Dir:, going counterclockwise from east in 45° steps.
 
-Names in :DresserSetup8DirNames(): must follow the same order.
+Names in :DresserSet8DirNames(): must follow the same order.
 
 | Macro | Index | Angle |
 | --- | --- | --- |

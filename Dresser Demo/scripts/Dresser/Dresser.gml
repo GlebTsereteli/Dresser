@@ -1,7 +1,7 @@
 // feather ignore all
 
 /// State-based Dresser. Parses sprites for the given entity and states, and distributes them by state.
-/// Sprite names are resolved with the callback set in `DresserSetupFormat()`.
+/// Sprite names are resolved with the callback set in `DresserSetFormat()`.
 /// - - -
 /// Call `.Build()` once to parse sprites. It must be called before `.Get()` can be used to retrieve them.
 /// 
@@ -11,7 +11,7 @@
 /// @returns {Struct.Dresser}
 /// @url https://glebtsereteli.github.io/Dresser/api/dresser#constructor
 function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
-	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetupFallback()`.
+	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetFallback()`.
 	/// Must be called before `.Build()`.
 	/// 
 	/// @param {Asset.GMSprite} sprite The sprite to use in place of missing sprites.
@@ -68,7 +68,7 @@ function Dresser(_entity, _states) : __Dresser(_entity, _states) constructor {
 	static __Parse = function() {
 		var _format = __DresserSystem().__format;
 		if (_format == undefined) {
-			__Error("No sprite name format set. Call DresserSetupFormat() before building.");
+			__Error("No sprite name format set. Call DresserSetFormat() before building.");
 		}
 		
 		var _fallback = __DRESSER_GET_FALLBACK;

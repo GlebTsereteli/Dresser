@@ -129,11 +129,11 @@ export default defineConfig({
         // Setup
         'API Overview': '/api/overview',
         'Setup': '/api/setup',
-        'DresserSetupFormat()': '/api/setup#dressersetupformat',
-        'DresserSetupFormatDir()': '/api/setup#dressersetupformatdir',
-        'DresserSetup4DirNames()': '/api/setup#dressersetup4dirnames',
-        'DresserSetup8DirNames()': '/api/setup#dressersetup8dirnames',
-        'DresserSetupFallback()': '/api/setup#dressersetupfallback',
+        'DresserSetFormat()': '/api/setup#dressersetformat',
+        'DresserSetFormatDir()': '/api/setup#dressersetformatdir',
+        'DresserSet4DirNames()': '/api/setup#dresserset4dirnames',
+        'DresserSet8DirNames()': '/api/setup#dresserset8dirnames',
+        'DresserSetFallback()': '/api/setup#dressersetfallback',
 
         // Classes
         'Dresser': '/api/dresser',

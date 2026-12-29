@@ -1,7 +1,7 @@
 // feather ignore all
 
 /// Directional Dresser with `8` directions (see `DRESSER_8DIR_*` macros). Parses sprites for the given entity, states and directions, and distributes them by state and direction.
-/// Sprite names are resolved with the callback set in `DresserSetupFormatDir()` and the direction names set in `DresserSetup8DirNames()`.
+/// Sprite names are resolved with the callback set in `DresserSetFormatDir()` and the direction names set in `DresserSet8DirNames()`.
 /// - - -
 /// Call `.Build()` once to parse sprites. It must be called before `.Get()` or `.GetFromAngle()` can be used to retrieve them.
 /// 
@@ -11,7 +11,7 @@
 /// @returns {Struct.Dresser8Dir}
 /// @url https://glebtsereteli.github.io/Dresser/api/dresserDir#constructors
 function Dresser8Dir(_entity, _states) : __DresserDir(_entity, _states, 8) constructor {
-	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetupFallback()`.
+	/// Sets the sprite to use in place of missing sprites. Overrides the global fallback set with `DresserSetFallback()`.
 	/// Must be called before `.Build()`.
 	/// 
 	/// @param {Asset.GMSprite} sprite The sprite to use in place of missing sprites.

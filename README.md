@@ -42,7 +42,7 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 
 ```js
 // Script asset. Tell Dresser how your sprites are named
-DresserSetupFormat(function(_entity, _state) {
+DresserSetFormat(function(_entity, _state) {
     return $"spr{_entity}{_state}";
 });
 

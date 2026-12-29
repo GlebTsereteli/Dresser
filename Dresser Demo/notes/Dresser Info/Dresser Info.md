@@ -1,5 +1,5 @@
 
-# Dresser v1.0.0 (2026.12.28) Info
+# Dresser v1.0.0 (2026.12.30) Info
 
 > Made In: GameMaker **LTS 2026.1.1** (IDE **v2026.1.1.34**, Runtime **v2026.1.1.30**)
 

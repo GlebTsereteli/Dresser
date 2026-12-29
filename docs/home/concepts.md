@@ -97,5 +97,5 @@ sprite_index = sprites.GetFromAngle(state, _angle); // [!code highlight]
 ```
 :::
 
-In sprite names, a Direction is a :String: like `"Right"` or `"NE"`. You set these names once with :DresserSetup4DirNames(): or :DresserSetup8DirNames(): in index order.
+In sprite names, a Direction is a :String: like `"Right"` or `"NE"`. You set these names once with :DresserSet4DirNames(): or :DresserSet8DirNames(): in index order.
 

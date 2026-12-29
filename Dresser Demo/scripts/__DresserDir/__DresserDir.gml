@@ -10,11 +10,11 @@ function __DresserDir(_entity, _states, _dirs) : __Dresser(_entity, _states) con
 	static __Parse = function() {
 		var _format = __DresserSystem().__formatDir;
 		if (_format == undefined) {
-			__Error("No directional sprite name format set. Call DresserSetupFormatDir() before building.");
+			__Error("No directional sprite name format set. Call DresserSetFormatDir() before building.");
 		}
 		var _names = ((__dirs == 4) ? __DresserSystem().__dirNames4 : __DresserSystem().__dirNames8);
 		if (_names == undefined) {
-			__Error($"No {__dirs}dir direction names set. Call DresserSetup{__dirs}DirNames() before building.");
+			__Error($"No {__dirs}dir direction names set. Call DresserSet{__dirs}DirNames() before building.");
 		}
 		
 		var _fallback = __DRESSER_GET_FALLBACK;

@@ -20,8 +20,8 @@ Call [.Build()](#build) right after the constructor to find its sprites.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `entity` | :String: | The :Entity: name passed to the :DresserSetupFormat(): callback |
-| `states` | :Array: of :String: | The :State: names passed to the :DresserSetupFormat(): callback |
+| `entity` | :String: | The :Entity: name passed to the :DresserSetFormat(): callback |
+| `states` | :Array: of :String: | The :State: names passed to the :DresserSetFormat(): callback |
 
 :::code-group
 ```gml [General]
@@ -53,7 +53,7 @@ sprites = new Dresser("Player", fsm.get_states()).Build(); // [!code highlight]
 
 > `dresser.Fallback(sprite)` ➜ :Struct:.:Dresser:
 
-Overrides the global :DresserSetupFallback(): sprite for this Dresser. You only need this if one Dresser should use a different fallback.
+Overrides the global :DresserSetFallback(): sprite for this Dresser. You only need this if one Dresser should use a different fallback.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ sprites = new Dresser("Player", _states).Fallback(sprPlayerIdle).Build(); // [!c
 
 > `dresser.Build()` ➜ :Struct:.:Dresser:
 
-Finds and stores a sprite for every :State:, using the :DresserSetupFormat(): callback to build sprite names.
+Finds and stores a sprite for every :State:, using the :DresserSetFormat(): callback to build sprite names.
 
 - Dressers are cached per :Entity:. The first one built decides the sprites, :States: and [fallback](#fallback), and later ones reuse them.
 - Missing sprites are replaced with the [fallback](#fallback) and listed in the Output window.
@@ -95,7 +95,7 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 ```
 :::
 
-⚠️ Before building, call :DresserSetupFormat():.
+⚠️ Before building, call :DresserSetFormat():.
 
 ## Getters
 

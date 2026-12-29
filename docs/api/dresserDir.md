@@ -22,8 +22,8 @@ Call [.Build()](#build) right after the constructor to find its sprites.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `entity` | :String: | The :Entity: name passed to the :DresserSetupFormatDir(): callback |
-| `states` | :Array: of :String: | The :State: names passed to the :DresserSetupFormatDir(): callback |
+| `entity` | :String: | The :Entity: name passed to the :DresserSetFormatDir(): callback |
+| `states` | :Array: of :String: | The :State: names passed to the :DresserSetFormatDir(): callback |
 
 :::code-group
 ```gml [4 Directions]
@@ -43,7 +43,7 @@ sprites = new Dresser8Dir("Player", ["Idle", "Run", "Attack"]).Build(); // [!cod
 
 > `dresser.Fallback(sprite)` ➜ :Struct:.:Dresser4Dir: or :Struct:.:Dresser8Dir:
 
-Overrides the global :DresserSetupFallback(): sprite for this Dresser. You only need this if one Dresser should use a different fallback.
+Overrides the global :DresserSetFallback(): sprite for this Dresser. You only need this if one Dresser should use a different fallback.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ sprites = new Dresser8Dir("Player", _states).Fallback(sprPlayerIdleS).Build(); /
 
 > `dresser.Build()` ➜ :Struct:.:Dresser4Dir: or :Struct:.:Dresser8Dir:
 
-Finds and stores a sprite for every :State: and :Direction:, using the :DresserSetupFormatDir(): callback to build sprite names.
+Finds and stores a sprite for every :State: and :Direction:, using the :DresserSetFormatDir(): callback to build sprite names.
 
 - Dressers are cached per :Entity:. The first one built decides the sprites, :States: and [fallback](#fallback), and later ones reuse them.
 - Missing sprites are replaced with the [fallback](#fallback) and listed in the Output window.
@@ -102,7 +102,7 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 :::
 ::::
 
-⚠️ Before building, call :DresserSetupFormatDir():, then :DresserSetup4DirNames(): for :Dresser4Dir: or :DresserSetup8DirNames(): for :Dresser8Dir:.
+⚠️ Before building, call :DresserSetFormatDir():, then :DresserSet4DirNames(): for :Dresser4Dir: or :DresserSet8DirNames(): for :Dresser8Dir:.
 
 ## Getters
 

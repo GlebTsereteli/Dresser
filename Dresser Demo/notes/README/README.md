@@ -2,7 +2,7 @@
 # Dresser v1.0.0 Demo
 
 - Made In: GameMaker **LTS 2026.1.1** (IDE **v2026.1.1.34**, Runtime **v2026.1.1.30**)
-- Release Date: **2026.12.28**
+- Release Date: **2026.12.30**
 - GitHub: https://github.com/glebtsereteli/Dresser
 - Documentation: https://glebtsereteli.github.io/Dresser
 
@@ -26,7 +26,7 @@ Every piece of code in the demo that uses the library is marked with a `@DRESSER
 
 ### 1. Platformer
 
-A side-view character with one sprite per State. `Dresser` picks the sprite, and the player code flips it to face left or right.
+A side-view character with one sprite per State. `Dresser` picks the sprite, and the player code mirrors it left/right.
 - **A/D**: run.
 - **W/Space**: jump, hold to jump higher. Also jumps off walls and climbs ledges.
 - **S**: drop from a ledge, or slide down walls faster.

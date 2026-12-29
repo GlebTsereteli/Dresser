@@ -4,8 +4,8 @@ demos = [
 	new Demo("Platformer", {
 		roomRef: rmPlat,
 		viewH: 436,
-		info: "A side-view platformer character with one sprite per state.\nDresser picks the sprite, the player makes it face left or right.",
-		controls: ["Run [A/D]", "Jump [W/SPACE] (hold to jump higher)", "Drop from ledge / Slide faster [S]"],
+		info: "Side-view platformer character with one sprite per State.\nDresser picks the sprite, player code mirrors it left/right.",
+		controls: ["Run [A/D]", "Jump [W/SPACE] (hold to jump higher)", "Drop from ledge, slide faster [S]"],
 		readouts: [
 			new DemoReadout("Player", objPlatPlayer, 63, function(_player) {
 				return $"Get(\"{_player.fsm.Get()}\")";
@@ -15,7 +15,7 @@ demos = [
 	new Demo("4-Directional", {
 		roomRef: rm4D,
 		viewH: 416,
-		info: "A top-down character with one sprite per state and direction,\nusing 4 directions.",
+		info: "Top-down 4-directional character with one sprite per State + Direction pair.",
 		controls: ["Run [WASD]", "Attack [LMB] (press again to chain)"],
 		readouts: [
 			new DemoReadout("Player", obj4DPlayer, 154, function(_player) {
@@ -27,7 +27,7 @@ demos = [
 	new Demo("8-Directional", {
 		roomRef: rm8D,
 		viewH: 448,
-		info: "A top-down character with one sprite per state and direction,\nusing 8 directions. Dresser picks the direction from an angle.",
+		info: "Top-down 8-directional character with one sprite per State + Direction pair.\nDresser picks the Direction from an angle.",
 		controls: ["Walk [WASD]"],
 		readouts: [
 			new DemoReadout("Player", obj8DPlayer, 140, function(_player) {
@@ -38,7 +38,7 @@ demos = [
 	new Demo("Overhead", {
 		roomRef: rmOverhead,
 		viewH: 776,
-		info: "An overhead shooter character with one sprite per state, rotated\nto the aim angle. Torso and feet are 2 separate definitions.",
+		info: "Overhead shooter character with one sprite per State, rotated to the mouse.\nTorso and feet are 2 separate Dressers.",
 		controls: ["Move [WASD]", "Aim [MOUSE]", "Shoot [LMB]", "Melee [RMB]", "Reload [R]"],
 		readouts: [
 			new DemoReadout("Torso", objOverheadPlayer, 204, function(_player) {

@@ -21,8 +21,8 @@ Override a macro anywhere in your project to change it:
 Whether to show regular log messages in the Output window (`true`) or not (`false`), like :Setup: calls and built Dressers.
 
 ```
-[Dresser] DresserSetupFormat(): Format set to "spr<ENTITY><STATE>".
-[Dresser] DresserSetup4DirNames(): Names set to [ "Right","Up","Left","Down" ].
+[Dresser] DresserSetFormat(): Format set to "spr<ENTITY><STATE>".
+[Dresser] DresserSet4DirNames(): Names set to [ "Right","Up","Left","Down" ].
 [Dresser] Dresser("Player"): Built 3 states: [ "Idle","Run","Jump" ].
 ```
 

@@ -2,15 +2,15 @@
 
 This page covers the functions that establish your naming conventions and set the global fallback sprite. Call the ones you need once at game start, before building any Dressers.
 
-- For :Dresser:, call :DresserSetupFormat():.
-- For :Dresser4Dir: or :Dresser8Dir:, call :DresserSetupFormatDir():, plus :DresserSetup4DirNames(): or :DresserSetup8DirNames(): to match.
-- To pick the sprite used in place of missing ones, call :DresserSetupFallback():. This is optional and<img class="inline-sprite" src="/fallback.png" alt="the built-in fallback sprite"> is used by default.
+- For :Dresser:, call :DresserSetFormat():.
+- For :Dresser4Dir: or :Dresser8Dir:, call :DresserSetFormatDir():, plus :DresserSet4DirNames(): or :DresserSet8DirNames(): to match.
+- To pick the sprite used in place of missing ones, call :DresserSetFallback():. This is optional and<img class="inline-sprite" src="/fallback.png" alt="the built-in fallback sprite"> is used by default.
 
 ## General
 
-### `DresserSetupFormat()`
+### `DresserSetFormat()`
 
-> `DresserSetupFormat(callback)` ➜ :Undefined:
+> `DresserSetFormat(callback)` ➜ :Undefined:
 
 Sets the callback used to build sprite names for :Dresser:. It's called once per :State:, and must return the sprite name as a :String:.
 
@@ -21,21 +21,21 @@ Sets the callback used to build sprite names for :Dresser:. It's called once per
 :::code-group
 ```gml [camelCase]
 // Script asset. Names sprites spr<Entity><State>, like sprPlayerRun
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr{_entity}{_state}";
 });
 ```
 
 ```gml [snake_case]
 // Script asset. Names sprites spr_<entity>_<state>, like spr_player_run
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr_{_entity}_{_state}";
 });
 ```
 
 ```gml [PascalCase]
 // Script asset. Names sprites <Entity><State>Sprite, like PlayerRunSprite
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"{_entity}{_state}Sprite";
 });
 ```
@@ -45,15 +45,15 @@ DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 ```
-[Dresser] DresserSetupFormat(): Format set to "spr<ENTITY><STATE>".
+[Dresser] DresserSetFormat(): Format set to "spr<ENTITY><STATE>".
 ```
 :::
 
 ---
 
-### `DresserSetupFallback()`
+### `DresserSetFallback()`
 
-> `DresserSetupFallback(sprite)` ➜ :Undefined:
+> `DresserSetFallback(sprite)` ➜ :Undefined:
 
 Sets the global fallback sprite, used in place of missing sprites in every Dresser. By default, Dresser uses its own built-in<img class="inline-sprite" src="/fallback.png" alt=""> sprite.
 
@@ -66,7 +66,7 @@ Each Dresser can override this with its own fallback via [.Fallback()](/api/dres
 :::code-group
 ```gml [Script Asset]
 // Uses sprMissing wherever a sprite can't be found
-DresserSetupFallback(sprMissing); // [!code highlight]
+DresserSetFallback(sprMissing); // [!code highlight]
 ```
 :::
 
@@ -74,7 +74,7 @@ DresserSetupFallback(sprMissing); // [!code highlight]
 Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 ```
-[Dresser] DresserSetupFallback(): Fallback set to <sprMissing>.
+[Dresser] DresserSetFallback(): Fallback set to <sprMissing>.
 ```
 :::
 
@@ -82,34 +82,34 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 These functions are only needed for :Dresser4Dir: and :Dresser8Dir:.
 
-### `DresserSetupFormatDir()`
+### `DresserSetFormatDir()`
 
-> `DresserSetupFormatDir(callback)` ➜ :Undefined:
+> `DresserSetFormatDir(callback)` ➜ :Undefined:
 
 Sets the callback used to build sprite names for :Dresser4Dir: and :Dresser8Dir:. It's called once per :State: and :Direction:, and must return the sprite name as a :String:.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `callback` | :Function: | The function to build sprite names with. Takes `entity`, `state` and `dir` :Strings:, where `dir` is one of the names set in :DresserSetup4DirNames(): or :DresserSetup8DirNames(): |
+| `callback` | :Function: | The function to build sprite names with. Takes `entity`, `state` and `dir` :Strings:, where `dir` is one of the names set in :DresserSet4DirNames(): or :DresserSet8DirNames(): |
 
 :::code-group
 ```gml [camelCase]
 // Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunNE
-DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+DresserSetFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
 });
 ```
 
 ```gml [snake_case]
 // Script asset. Names sprites spr_<entity>_<state>_<dir>, like spr_player_run_ne
-DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+DresserSetFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr_{_entity}_{_state}_{_dir}";
 });
 ```
 
 ```gml [PascalCase]
 // Script asset. Names sprites <Entity><State><Dir>, like PlayerRunRight
-DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+DresserSetFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"{_entity}{_state}{_dir}";
 });
 ```
@@ -119,17 +119,17 @@ DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 ```
-[Dresser] DresserSetupFormatDir(): Directional format set to "spr<ENTITY><STATE><DIR>".
+[Dresser] DresserSetFormatDir(): Directional format set to "spr<ENTITY><STATE><DIR>".
 ```
 :::
 
 ---
 
-### `DresserSetup4DirNames()`
+### `DresserSet4DirNames()`
 
-> `DresserSetup4DirNames(names)` ➜ :Undefined:
+> `DresserSet4DirNames(names)` ➜ :Undefined:
 
-Sets the :Direction: names passed to the :DresserSetupFormatDir(): callback when building a :Dresser4Dir:.
+Sets the :Direction: names passed to the :DresserSetFormatDir(): callback when building a :Dresser4Dir:.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -138,17 +138,17 @@ Sets the :Direction: names passed to the :DresserSetupFormatDir(): callback when
 :::code-group
 ```gml [Compass Short]
 // Script asset. Matches sprites like sprPlayerRunE
-DresserSetup4DirNames(["E", "N", "W", "S"]); // [!code highlight]
+DresserSet4DirNames(["E", "N", "W", "S"]); // [!code highlight]
 ```
 
 ```gml [Compass Long]
 // Script asset. Matches sprites like sprPlayerRunEast
-DresserSetup4DirNames(["East", "North", "West", "South"]); // [!code highlight]
+DresserSet4DirNames(["East", "North", "West", "South"]); // [!code highlight]
 ```
 
 ```gml [Directional]
 // Script asset. Matches sprites like sprPlayerRunRight
-DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
+DresserSet4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
 ```
 :::
 
@@ -156,17 +156,17 @@ DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
 Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 ```
-[Dresser] DresserSetup4DirNames(): Names set to [ "E","N","W","S" ].
+[Dresser] DresserSet4DirNames(): Names set to [ "E","N","W","S" ].
 ```
 :::
 
 ---
 
-### `DresserSetup8DirNames()`
+### `DresserSet8DirNames()`
 
-> `DresserSetup8DirNames(names)` ➜ :Undefined:
+> `DresserSet8DirNames(names)` ➜ :Undefined:
 
-Sets the :Direction: names passed to the :DresserSetupFormatDir(): callback when building a :Dresser8Dir:.
+Sets the :Direction: names passed to the :DresserSetFormatDir(): callback when building a :Dresser8Dir:.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -175,12 +175,12 @@ Sets the :Direction: names passed to the :DresserSetupFormatDir(): callback when
 :::code-group
 ```gml [Compass Short]
 // Script asset. Matches sprites like sprPlayerRunNE
-DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]); // [!code highlight]
+DresserSet8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]); // [!code highlight]
 ```
 
 ```gml [Compass Long]
 // Script asset. Matches sprites like sprPlayerRunNorthEast
-DresserSetup8DirNames([ // [!code highlight]
+DresserSet8DirNames([ // [!code highlight]
 	"East", "NorthEast", "North", "NorthWest",
 	"West", "SouthWest", "South", "SouthEast"
 ]);
@@ -188,7 +188,7 @@ DresserSetup8DirNames([ // [!code highlight]
 
 ```gml [Directional]
 // Script asset. Matches sprites like sprPlayerRunUpRight
-DresserSetup8DirNames([ // [!code highlight]
+DresserSet8DirNames([ // [!code highlight]
 	"Right", "UpRight", "Up", "UpLeft",
 	"Left", "DownLeft", "Down", "DownRight"
 ]);
@@ -199,6 +199,6 @@ DresserSetup8DirNames([ // [!code highlight]
 Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 ```
-[Dresser] DresserSetup8DirNames(): Names set to [ "E","NE","N","NW","W","SW","S","SE" ].
+[Dresser] DresserSet8DirNames(): Names set to [ "E","NE","N","NW","W","SW","S","SE" ].
 ```
 :::

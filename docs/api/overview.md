@@ -21,7 +21,7 @@ Dressers use a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface
 :::code-group
 ```gml [State Only]
 // Script asset. Establishes the naming convention
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr{_entity}{_state}";
 });
 
@@ -34,10 +34,10 @@ sprite_index = sprites.Get("Run"); // [!code highlight]
 
 ```gml [State + Direction]
 // Script asset. Establishes the naming convention
-DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+DresserSetFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
 });
-DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
+DresserSet4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
 
 // Create event. Finds sprPlayerIdleRight, sprPlayerIdleUp, sprPlayerRunRight...
 sprites = new Dresser4Dir("Player", ["Idle", "Run"]).Build(); // [!code highlight]

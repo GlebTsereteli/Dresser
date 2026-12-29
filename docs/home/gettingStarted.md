@@ -75,26 +75,26 @@ A good place to call these setup functions is a script asset, since code outside
 :::
 
 ::::info State Only
-Call :DresserSetupFormat(): with a function that takes `entity` and `state` :Strings::
+Call :DresserSetFormat(): with a function that takes `entity` and `state` :Strings::
 
 :::code-group
 ```gml [camelCase]
 // Script asset. Names sprites spr<Entity><State>, like sprPlayerRun
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr{_entity}{_state}";
 });
 ```
 
 ```gml [snake_case]
 // Script asset. Names sprites spr_<entity>_<state>, like spr_player_run
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"spr_{_entity}_{_state}";
 });
 ```
 
 ```gml [PascalCase]
 // Script asset. Names sprites <Entity><State>Sprite, like PlayerRunSprite
-DresserSetupFormat(function(_entity, _state) { // [!code highlight]
+DresserSetFormat(function(_entity, _state) { // [!code highlight]
 	return $"{_entity}{_state}Sprite";
 });
 ```
@@ -102,27 +102,27 @@ DresserSetupFormat(function(_entity, _state) { // [!code highlight]
 ::::
 
 ::::info State + Direction
-Call :DresserSetupFormatDir(): with a function that takes `entity`, `state` and `dir` :Strings:. Then set the names of your :Directions:, in counterclockwise order:
+Call :DresserSetFormatDir(): with a function that takes `entity`, `state` and `dir` :Strings:. Then set the names of your :Directions:, in counterclockwise order:
 
 :::code-group
 ```gml [4 Directions]
 // Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunRight
-DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+DresserSetFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
 });
 
 // Names of the 4 Directions, counterclockwise from right
-DresserSetup4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
+DresserSet4DirNames(["Right", "Up", "Left", "Down"]); // [!code highlight]
 ```
 
 ```gml [8 Directions]
 // Script asset. Names sprites spr<Entity><State><Dir>, like sprPlayerRunNE
-DresserSetupFormatDir(function(_entity, _state, _dir) { // [!code highlight]
+DresserSetFormatDir(function(_entity, _state, _dir) { // [!code highlight]
 	return $"spr{_entity}{_state}{_dir}";
 });
 
 // Names of the 8 Directions, counterclockwise from right
-DresserSetup8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]); // [!code highlight]
+DresserSet8DirNames(["E", "NE", "N", "NW", "W", "SW", "S", "SE"]); // [!code highlight]
 ```
 :::
 ::::
@@ -132,12 +132,12 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 :::code-group
 ```[State Only]
-[Dresser] DresserSetupFormat(): Format set to "spr<ENTITY><STATE>".
+[Dresser] DresserSetFormat(): Format set to "spr<ENTITY><STATE>".
 ```
 
 ```[State + Direction]
-[Dresser] DresserSetupFormatDir(): Directional format set to "spr<ENTITY><STATE><DIR>".
-[Dresser] DresserSetup4DirNames(): Names set to [ "Right","Up","Left","Down" ].
+[Dresser] DresserSetFormatDir(): Directional format set to "spr<ENTITY><STATE><DIR>".
+[Dresser] DresserSet4DirNames(): Names set to [ "Right","Up","Left","Down" ].
 ```
 :::
 ::::
@@ -183,7 +183,7 @@ sprites = new Dresser8Dir("Player", ["Idle", "Run"]).Build(); // [!code highligh
 
 When Dresser can't find a sprite, it uses a fallback sprite instead and lists the missing one in the Output window. This way your game keeps running, and you can add art as you go.
 
-ℹ️ Use :DresserSetupFallback(): to pick your own global fallback, and [.Fallback()](/api/dresser#fallback) to pick one per Dresser.
+ℹ️ Use :DresserSetFallback(): to pick your own global fallback, and [.Fallback()](/api/dresser#fallback) to pick one per Dresser.
 
 ---
 

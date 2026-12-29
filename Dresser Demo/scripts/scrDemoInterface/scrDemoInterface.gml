@@ -6,7 +6,7 @@ function DemoInterface() constructor {
 	visible = true;
 	selectedIndex = 0;
 	
-	show_debug_overlay(false, true, 2);
+	show_debug_overlay(false, true, 2, 0.9);
 	
 	static Refresh = function() {
 		selectedIndex = owner.index;
@@ -18,7 +18,7 @@ function DemoInterface() constructor {
 		if (not visible) return;
 		
 		var _pad = 8;
-		view = dbg_view($"{__DRESSER_NAME} {__DRESSER_VERSION} Demo", true, _pad, _pad + 19, 526, DEMO.viewH);
+		view = dbg_view($"{__DRESSER_NAME} {__DRESSER_VERSION} Demo", true, _pad, _pad + 19, 552, DEMO.viewH);
 		
 		// Selection
 		var _size = 19;

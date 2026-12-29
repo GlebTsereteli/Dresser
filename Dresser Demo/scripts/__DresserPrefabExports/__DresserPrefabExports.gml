@@ -4,7 +4,7 @@
 #export Dresser, Dresser4Dir, Dresser8Dir
 
 // Setup
-#export DresserSetupFormat, DresserSetupFallback, DresserSetupFormatDir, DresserSetup4DirNames, DresserSetup8DirNames
+#export DresserSetFormat, DresserSetFallback, DresserSetFormatDir, DresserSet4DirNames, DresserSet8DirNames
 
 // Directions
 #export DRESSER_4DIR_RIGHT, DRESSER_4DIR_UP, DRESSER_4DIR_LEFT, DRESSER_4DIR_DOWN
