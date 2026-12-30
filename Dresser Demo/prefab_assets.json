@@ -1,0 +1,68 @@
+{
+  "Version": "1.0",
+  "assets": [
+    {
+      "export": 2,
+      "name": "datafiles/Dresser License.txt"
+    },
+    {
+      "export": 1,
+      "name": "__Dresser"
+    },
+    {
+      "export": 1,
+      "name": "__DresserDir"
+    },
+    {
+      "export": 1,
+      "name": "__DresserFallbackSprite"
+    },
+    {
+      "export": 1,
+      "name": "__DresserInit"
+    },
+    {
+      "export": 1,
+      "name": "__DresserMacros"
+    },
+    {
+      "export": 1,
+      "name": "__DresserPrefabExports"
+    },
+    {
+      "export": 1,
+      "name": "__DresserUtility"
+    },
+    {
+      "export": 2,
+      "name": "Dresser",
+      "deps": [
+        "__DresserFallbackSprite"
+      ]
+    },
+    {
+      "export": 2,
+      "name": "Dresser4Dir"
+    },
+    {
+      "export": 2,
+      "name": "Dresser8Dir"
+    },
+    {
+      "export": 2,
+      "name": "Dresser Info"
+    },
+    {
+      "export": 2,
+      "name": "DresserConfig"
+    },
+    {
+      "export": 2,
+      "name": "DresserDirections"
+    },
+    {
+      "export": 2,
+      "name": "DresserSetup"
+    }
+  ]
+}
