@@ -2,7 +2,7 @@
 # Dresser v1.0.0 Demo
 
 - Made In: GameMaker **LTS 2026.1.1** (IDE **v2026.1.1.34**, Runtime **v2026.1.1.30**)
-- Release Date: **2026.12.30**
+- Release Date: **2026.12.31**
 - GitHub: https://github.com/glebtsereteli/Dresser
 - Documentation: https://glebtsereteli.github.io/Dresser
 

@@ -23,10 +23,10 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
     <th width="25%">Overhead</th>
   </tr>
   <tr>
-    <td><img width="100%" alt="Platformer" src="https://github.com/user-attachments/assets/4234a188-ccc9-4bc8-b935-009d9e081408" /></td>
-    <td><img width="100%" alt="4-Directional" src="https://github.com/user-attachments/assets/2b541d1c-b2c9-4962-a6c4-c053569ba497" /></td>
-    <td><img width="100%" alt="8-Directional" src="https://github.com/user-attachments/assets/3ed00dac-1ad2-4d02-9796-7e2d26508cc8" /></td>
-    <td><img width="100%" alt="Overhead" src="https://github.com/user-attachments/assets/d2d3dd98-f7fb-4346-8c40-0cacb88252f9" /></td>
+    <td><img width="100%" alt="Platformer" src="docs/public/demos/Demo01Plat.png" /></td>
+    <td><img width="100%" alt="4-Directional" src="docs/public/demos/Demo02TD4.png" /></td>
+    <td><img width="100%" alt="8-Directional" src="docs/public/demos/Demo03TD8.png" /></td>
+    <td><img width="100%" alt="Overhead" src="docs/public/demos/Demo04Overhead.png" /></td>
   </tr>
 </table>
 

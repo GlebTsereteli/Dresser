@@ -6,9 +6,9 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 
 | Platformer | 4-Directional |
 | --- | --- |
-| <ZoomImage src="/demos/platformer.png" alt="Platformer demo" /> | <ZoomImage src="/demos/4directional.png" alt="4-Directional demo" /> |
+| <ZoomImage src="/demos/Demo01Plat.png" alt="Platformer demo" /> | <ZoomImage src="/demos/Demo02TD4.png" alt="4-Directional demo" /> |
 | **8-Directional** | **Overhead** |
-| <ZoomImage src="/demos/8directional.png" alt="8-Directional demo" /> | <ZoomImage src="/demos/overhead.png" alt="Overhead demo" /> |
+| <ZoomImage src="/demos/Demo03TD8.png" alt="8-Directional demo" /> | <ZoomImage src="/demos/Demo04Overhead.png" alt="Overhead demo" /> |
 
 * ℹ️ Dresser is distributed as a **prefab** through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). See :Installation: for instructions.
 * ℹ️ See the :Getting Started: page to set up your first character.

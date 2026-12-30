@@ -5,7 +5,7 @@ demos = [
 		roomRef: rmPlat,
 		viewH: 436,
 		info: "Side-view platformer character with one sprite per State.\nDresser picks the sprite, player code mirrors it left/right.",
-		controls: ["Run [A/D]", "Jump [W/SPACE] (hold to jump higher)", "Drop from ledge, slide faster [S]"],
+		controls: ["[A/D]: Run", "[W/SPACE]: Jump (hold to jump higher)", "[S]: Drop from ledge, slide faster"],
 		readouts: [
 			new DemoReadout("Player", objPlatPlayer, 63, function(_player) {
 				return $"Get(\"{_player.fsm.Get()}\")";
@@ -16,7 +16,7 @@ demos = [
 		roomRef: rm4D,
 		viewH: 416,
 		info: "Top-down 4-directional character with one sprite per State + Direction pair.",
-		controls: ["Run [WASD]", "Attack [LMB] (press again to chain)"],
+		controls: ["[WASD]: Run", "[LMB]: Attack (press again to chain)"],
 		readouts: [
 			new DemoReadout("Player", obj4DPlayer, 154, function(_player) {
 				static _dirs = ["DRESSER_4DIR_RIGHT", "DRESSER_4DIR_UP", "DRESSER_4DIR_LEFT", "DRESSER_4DIR_DOWN"];
@@ -28,7 +28,7 @@ demos = [
 		roomRef: rm8D,
 		viewH: 448,
 		info: "Top-down 8-directional character with one sprite per State + Direction pair.\nDresser picks the Direction from an angle.",
-		controls: ["Walk [WASD]"],
+		controls: ["[WASD]: Walk"],
 		readouts: [
 			new DemoReadout("Player", obj8DPlayer, 140, function(_player) {
 				return $"GetFromAngle(\"{_player.fsm.Get()}\", {round(_player.angle)})";
@@ -39,7 +39,7 @@ demos = [
 		roomRef: rmOverhead,
 		viewH: 776,
 		info: "Overhead shooter character with one sprite per State, rotated to the mouse.\nTorso and feet are 2 separate Dressers.",
-		controls: ["Move [WASD]", "Aim [MOUSE]", "Shoot [LMB]", "Melee [RMB]", "Reload [R]"],
+		controls: ["[WASD]: Move", "[MOUSE]: Aim", "[LMB]: Shoot", "[RMB]: Melee", "[R]: Reload"],
 		readouts: [
 			new DemoReadout("Torso", objOverheadPlayer, 204, function(_player) {
 				return $"Get(\"{_player.fsm.Get()}\")";

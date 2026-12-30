@@ -42,10 +42,10 @@ features:
     </thead>
     <tbody>
       <tr>
-        <td><ZoomImage src="/demos/platformer.png" alt="Platformer demo" /></td>
-        <td><ZoomImage src="/demos/4directional.png" alt="4-Directional demo" /></td>
-        <td><ZoomImage src="/demos/8directional.png" alt="8-Directional demo" /></td>
-        <td><ZoomImage src="/demos/overhead.png" alt="Overhead demo" /></td>
+        <td><ZoomImage src="/demos/Demo01Plat.png" alt="Platformer demo" /></td>
+        <td><ZoomImage src="/demos/Demo02TD4.png" alt="4-Directional demo" /></td>
+        <td><ZoomImage src="/demos/Demo03TD8.png" alt="8-Directional demo" /></td>
+        <td><ZoomImage src="/demos/Demo04Overhead.png" alt="Overhead demo" /></td>
       </tr>
     </tbody>
   </table>
