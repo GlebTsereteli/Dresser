@@ -10,7 +10,7 @@
 #region Setup
 
 #macro __DRESSER_SETUP \
-static _funcName = string_replace(_GMFUNCTION_, "gml_Script_", "") + "()";
+static _funcName = __DresserCleanName(_GMFUNCTION_) + "()";
 
 #macro __DRESSER_SETUP_FORMAT \
 __DRESSER_SETUP; \

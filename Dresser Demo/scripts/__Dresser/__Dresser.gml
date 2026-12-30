@@ -15,7 +15,7 @@ function __Dresser(_entity, _states) constructor {
 	
 	/// @ignore
 	static __GetMessagePrefix = function() {
-		return $"{instanceof(self)}(\"{__entity}\")";
+		return $"{__DresserCleanName(instanceof(self))}(\"{__entity}\")";
 	};
 	
 	/// @ignore

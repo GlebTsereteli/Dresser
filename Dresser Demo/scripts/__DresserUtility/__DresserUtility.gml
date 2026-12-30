@@ -42,6 +42,11 @@ function __DresserValidateSprite(_sprite, _caller) {
 #region Logging
 
 /// @ignore
+function __DresserCleanName(_name) {
+	return string_delete(_name, 1, string_last_pos("Dresser", _name) - 1);
+}
+
+/// @ignore
 function __DresserLog(_message) {
 	show_debug_message($"[{__DRESSER_NAME}] {_message}.");
 }
