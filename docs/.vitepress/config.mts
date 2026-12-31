@@ -33,6 +33,7 @@ export default defineConfig({
           { text: 'What is Dresser?', link: '/home/whatIsIt' },
           { text: 'Getting Started', link: '/home/gettingStarted' },
           { text: 'Concepts', link: '/home/concepts' },
+          { text: 'FAQ', link: '/home/faq' },
         ]
       },
       {
@@ -57,6 +58,7 @@ export default defineConfig({
           { text: 'What is Dresser?', link: '/home/whatIsIt' },
           { text: 'Getting Started', link: '/home/gettingStarted' },
           { text: 'Concepts', link: '/home/concepts' },
+          { text: 'FAQ', link: '/home/faq' },
         ]
       },
       {
@@ -116,6 +118,8 @@ export default defineConfig({
         // Home
         'Getting Started': '/home/gettingStarted',
         'Installation': '/home/gettingStarted#installation',
+        'FAQ': '/home/faq',
+        'New Issue': 'https://github.com/glebtsereteli/Dresser/issues/new',
 
         // Concepts
         'Concepts': '/home/concepts',

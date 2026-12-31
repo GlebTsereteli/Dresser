@@ -6,7 +6,7 @@ We'll start by installing the library in [Installation](#installation). Then in 
 
 ## Installation
 
-Dresser is distributed as a [prefab](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm), installed through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). It supports GameMaker version [LTS 2026.1.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
+Dresser is distributed as a [prefab](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm), installed through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). There's no `.yymps` local package. Dresser supports GameMaker version [LTS 2026.1.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
 
 :::tip
 New to prefabs? See [Libraries and the State of Prefabs](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs) by [TabularElf](https://tabelf.link/) to learn more about them.
@@ -47,10 +47,14 @@ Turn off **Automatically remove unused assets when compiling** in your **Game Op
 With this option on, GameMaker removes sprites that aren't directly mentioned in your project. Dresser finds sprites by name, which doesn't count, so they'd get removed and Dresser couldn't find them.
 :::
 
+---
+
 ### Updating
 
 1. Right-click Dresser in the Prefab Library and select **Show in Package Manager**, then install the new version.
 2. Right-click it again and select **Upgrade Prefab Collection** to move your project to that version.
+
+Check the [release notes](https://github.com/glebtsereteli/Dresser/releases) first, especially for [major versions](/home/faq#how-is-dresser-versioned). Unlike `.yymps` local packages, there's nothing to back up, since your :Setup: calls and :Config: overrides live in your project.
 
 ## Setup
 
