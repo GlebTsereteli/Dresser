@@ -17,7 +17,7 @@ Just like a real-life dresser, the library keeps your sprites organized so you c
 ## Features
 
 - **Automatic Parsing**. Sprites are found by your own naming convention (like `sprPlayerRun`, `spr_player_run` or `PlayerRunSprite`), configured once with a [format callback](/api/setup).
-- **States & Directions**. :Dresser: for state-only sprites (platformers, overhead), :Dresser4Dir: and :Dresser8Dir: for sprites per :State: and :Direction: (top-down, isometric).
+- **States & Directions**. :Dresser: for state-only sprites (platformers, overhead), :Dresser4Dir: and :Dresser8Dir: with one sprite for each :State: + :Direction: pair (top-down, isometric).
 - **State Machine Agnostic**. :States: are plain string names, so Dresser works with [SnowState](https://github.com/sohomsahaun/SnowState), custom FSMs, or no state machine at all.
 - **Sprite Fallbacks**. Missing sprites don't crash your game. They're replaced with a fallback sprite, built-in or your own, and listed in the Output window.
 - **Fast Lookups**. Everything is resolved at build time, so `.Get()` is a direct lookup with no string building or memory allocation. Sprites are also cached per :Entity:, so building a Dresser in every instance's Create event only parses them once.

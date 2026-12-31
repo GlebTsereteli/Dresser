@@ -45,7 +45,7 @@ function DresserSetFallback(_sprite) {
 #region Directional
 
 /// Sets the callback used to build sprite names for `Dresser4Dir()` and `Dresser8Dir()`. Call once at game start, before building sprites.
-/// The callback is called once per state and direction and must return the sprite name.
+/// The callback is called once for each state + direction pair and must return the sprite name.
 /// `entity` is the name passed to `Dresser4Dir()` or `Dresser8Dir()`, `state` is one of its states and `dir` is a direction name set with `DresserSet4DirNames()` or `DresserSet8DirNames()`.
 /// - - -
 /// Example for `sprPlayerRunNE`: `function(_entity, _state, _dir) { return $"spr{_entity}{_state}{_dir}"; };`

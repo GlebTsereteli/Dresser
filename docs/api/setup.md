@@ -90,7 +90,7 @@ These functions are only needed for :Dresser4Dir: and :Dresser8Dir:.
 
 > `DresserSetFormatDir(callback)` ➜ :Undefined:
 
-Sets the callback used to build sprite names for :Dresser4Dir: and :Dresser8Dir:. It's called once per :State: and :Direction:, and must return the sprite name as a string.
+Sets the callback used to build sprite names for :Dresser4Dir: and :Dresser8Dir:. It's called once for each :State: + :Direction: pair, and must return the sprite name as a string.
 
 | Parameter | Type | Description |
 | --- | --- | --- |

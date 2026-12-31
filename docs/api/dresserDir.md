@@ -73,7 +73,7 @@ sprites = new Dresser8Dir("Player", _states).Fallback(sprPlayerIdleS).Build(); /
 
 > `dresser.Build()` ➜ :Struct:.:Dresser4Dir: or :Struct:.:Dresser8Dir:
 
-Finds and stores a sprite for every :State: and :Direction:, using the :DresserSetFormatDir(): callback to build sprite names.
+Finds and stores a sprite for each :State: + :Direction: pair, using the :DresserSetFormatDir(): callback to build sprite names.
 
 - Dressers are cached per :Entity:. The first one built decides the sprites, :States: and [fallback](#fallback), and later ones reuse them.
 - Missing sprites are replaced with the [fallback](#fallback) and listed in the Output window.
