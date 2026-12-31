@@ -1,7 +1,7 @@
 {
   "name": "@glebtsereteli/dresser",
   "version": "1.0.0",
-  "description": "Dresser parses your character sprites automatically by naming convention and serves up the right one for each state and direction.\r\n\r\nGitHub: https://github.com/glebtsereteli/Dresser\r\nDocs: https://glebtsereteli.github.io/Dresser",
+  "description": "Sprite logistics for GameMaker.\r\n\r\nDresser parses your character sprites automatically by naming convention and serves up the right one for each state and direction.\r\n\r\nGitHub: https://github.com/glebtsereteli/Dresser\r\nDocs: https://glebtsereteli.github.io/Dresser",
   "files": [
     "com.GlebTsereteli.Dresser-1.0.0.yymps"
   ],
@@ -9,7 +9,7 @@
     "cookbook-7"
   ],
   "author": "Gleb Tsereteli",
-  "license": "MIT License",
+  "license": "MIT",
   "gm": {
     "destination": "glebtsereteli/dresser",
     "icon": {
