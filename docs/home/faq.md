@@ -84,6 +84,12 @@ sprites = new Dresser("Door", ["Closed", "Opening", "Open"]).Build(); // [!code 
 ```
 :::
 
+## Can I mirror sprites instead of having art for every direction?
+
+Yeah, totally.
+- For :Dresser:, it's the classic platformer setup: all sprites face right by default and you mirror them in the Draw event with a `facing` variable (`1` for right, `-1` for left).
+- For :Dresser4Dir: and :Dresser8Dir:, you reuse the right-facing sprites for left :Directions: and mirror those in the Draw event too. See [Mirroring](/api/dresserDir#mirroring) for more details.
+
 ## Does Dresser work with sprites loaded at runtime?
 
 No. Dresser finds sprites by their asset names, so it only works with sprites that are part of your project. Sprites loaded with [sprite_add()](https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) can't be found that way.

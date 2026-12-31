@@ -1,6 +1,10 @@
 # Concepts
 
-Dresser looks at your characters through three terms: Entity, State and Direction.
+This page covers the three core Dresser terms: Entity, State and Direction.
+
+## Overview
+
+Think of them as three questions about your character:
 
 - [Entity](#entity). Who is it? Example: `"Player"`.
 - [State](#state). What is it doing? Example: `"Run"`.
@@ -43,7 +47,7 @@ sprite_index = sprites.Get(state); // [!code highlight]
 ```
 :::
 
-States are plain :Strings:, and Dresser doesn't care how you manage them. Use a state machine library like [SnowState](https://github.com/sohomsahaun/SnowState), your own struct-based state machine, or a simple variable with a `switch` statement or `if/else if` chain.
+States are plain strings, and Dresser doesn't care how you manage them. Use a state machine library like [SnowState](https://github.com/sohomsahaun/SnowState), your own struct-based state machine, or a simple variable with a `switch` statement or `if/else if` chain.
 
 ## Direction
 
@@ -97,5 +101,5 @@ sprite_index = sprites.GetFromAngle(state, _angle); // [!code highlight]
 ```
 :::
 
-In sprite names, a Direction is a :String: like `"Right"` or `"NE"`. You set these names once with :DresserSet4DirNames(): or :DresserSet8DirNames(): in index order.
+In sprite names, a Direction is a string like `"Right"` or `"NE"`. You set these names once with :DresserSet4DirNames(): or :DresserSet8DirNames(): in index order.
 

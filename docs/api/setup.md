@@ -1,6 +1,10 @@
 # Setup
 
-This page covers the functions that establish your naming conventions and set the global fallback sprite. Call the ones you need once at game start, before building any Dressers.
+This page covers the functions that set naming conventions and the global fallback sprite.
+
+## Overview
+
+Call the functions you need once at game start, before building any Dressers:
 
 - For :Dresser:, call :DresserSetFormat():.
 - For :Dresser4Dir: or :Dresser8Dir:, call :DresserSetFormatDir():, plus :DresserSet4DirNames(): or :DresserSet8DirNames(): to match.
@@ -12,7 +16,7 @@ This page covers the functions that establish your naming conventions and set th
 
 > `DresserSetFormat(callback)` ➜ :Undefined:
 
-Sets the callback used to build sprite names for :Dresser:. It's called once per :State:, and must return the sprite name as a :String:.
+Sets the callback used to build sprite names for :Dresser:. It's called once per :State:, and must return the sprite name as a string.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -86,7 +90,7 @@ These functions are only needed for :Dresser4Dir: and :Dresser8Dir:.
 
 > `DresserSetFormatDir(callback)` ➜ :Undefined:
 
-Sets the callback used to build sprite names for :Dresser4Dir: and :Dresser8Dir:. It's called once per :State: and :Direction:, and must return the sprite name as a :String:.
+Sets the callback used to build sprite names for :Dresser4Dir: and :Dresser8Dir:. It's called once per :State: and :Direction:, and must return the sprite name as a string.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -133,7 +137,7 @@ Sets the :Direction: names passed to the :DresserSetFormatDir(): callback when b
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `names` | :Array: of :String: | The 4 unique :Direction: names, counterclockwise from right. Matches the [DRESSER_4DIR_\*](/api/macros#dresser-4dir) index order |
+| `names` | :Array: of :String: | The 4 :Direction: names, counterclockwise from right. Matches the [DRESSER_4DIR_\*](/api/macros#dresser-4dir) index order |
 
 :::code-group
 ```gml [Compass Short]
@@ -160,6 +164,8 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 ```
 :::
 
+ℹ️ See [Mirroring](/api/dresserDir#mirroring) to learn how to reuse right-facing sprites for the left side.
+
 ---
 
 ### `DresserSet8DirNames()`
@@ -170,7 +176,7 @@ Sets the :Direction: names passed to the :DresserSetFormatDir(): callback when b
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `names` | :Array: of :String: | The 8 unique :Direction: names, counterclockwise from east. Matches the [DRESSER_8DIR_\*](/api/macros#dresser-8dir) index order |
+| `names` | :Array: of :String: | The 8 :Direction: names, counterclockwise from east. Matches the [DRESSER_8DIR_\*](/api/macros#dresser-8dir) index order |
 
 :::code-group
 ```gml [Compass Short]
@@ -202,3 +208,5 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 [Dresser] DresserSet8DirNames(): Names set to [ "E","NE","N","NW","W","SW","S","SE" ].
 ```
 :::
+
+ℹ️ See [Mirroring](/api/dresserDir#mirroring) to learn how to reuse right-facing sprites for the left side.

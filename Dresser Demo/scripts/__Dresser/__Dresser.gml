@@ -36,11 +36,12 @@ function __Dresser(_entity, _states) constructor {
 		static _footer = string_repeat("—", _width);
 		static _header = string_copy($"——— {_title} {_footer}", 1, _width);
 		
-		var _missingN = array_length(_missing);
-		if (_missingN == 0) return;
+		_missing = array_unique(_missing);
+		var _n = array_length(_missing);
+		if (_n == 0) return;
 		
 		var _scope = (__fallback == undefined) ? "global" : "local";
-		var _message = $"{__GetMessagePrefix()}: Missing sprite{(_missingN > 1) ? "s" : ""} (using {_scope} fallback <{sprite_get_name(_fallback)}> instead)\n- ";
+		var _message = $"{__GetMessagePrefix()}: Missing sprite{(_n > 1) ? "s" : ""} (using {_scope} fallback <{sprite_get_name(_fallback)}> instead)\n- ";
 		_message += string_join_ext("\n- ", _missing);
 		
 		if (DRESSER_MISSING_LOG) {

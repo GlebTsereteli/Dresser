@@ -6,34 +6,34 @@ We'll start by installing the library in [Installation](#installation). Then in 
 
 ## Installation
 
-Dresser is distributed as a [prefab](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm), installed through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm). There's no `.yymps` local package. Dresser supports GameMaker version [LTS 2026.1.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
+Dresser is distributed as a [prefab](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm) through GameMaker's [Package Manager](https://manual.gamemaker.io/lts/en/IDE_Tools/Package_Manager.htm), with no `.yymps` local package. It supports GameMaker version [LTS 2026.1.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
 
-:::tip
-New to prefabs? See [Libraries and the State of Prefabs](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs) by [TabularElf](https://tabelf.link/) to learn more about them.
+:::tip New to Prefabs?
+See the [GameMaker Manual](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm) page for the basics and [TabularElf](https://tabelf.link/)'s [Libraries and the State of Prefabs](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs) guide to learn more about them.
 :::
 
 ---
 
-### 1. Add The GameMaker Kitchen Registry
+### 1. Add GameMaker Kitchen Registry
 
-Dresser is hosted on the [GameMaker Kitchen](https://www.gamemakerkitchen.com/) package registry. Add `https://gmpm.gamemakerkitchen.com/` as a Package Source in the Package Manager by following [this illustrated guide](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs/blob/release/adding-gmk-registry.md).
+Dresser is hosted on the [GameMaker Kitchen](https://www.gamemakerkitchen.com/) package registry. Add it as a **Package Source** in the **Package Manager** by following [this illustrated guide](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs/blob/release/adding-gmk-registry.md).
 
 ---
 
 ### 2. Install Dresser
 
-1. In the Package Manager, switch the Package Source to GameMaker Kitchen and find Dresser in the package list.
+1. In the **Package Manager**, switch the **Package Source** to **GameMaker Kitchen** and find **Dresser** in the package list.
 2. Pick the latest version and install it. Dresser now shows up in the [Prefab Library](https://manual.gamemaker.io/lts/en/IDE_Tools/Prefab_Library.htm).
 
 ---
 
 ### 3. Add Dresser To Your Project
 
-Right-click Dresser in the Prefab Library and select **Add Collection Reference**. Do this for every project that uses Dresser.
+Right-click **Dresser** in the **Prefab Library** and select **Add Collection Reference**.
 
-Unlike `.yymps` local packages, prefabs are only referenced and not copied, so Dresser's scripts won't appear in your Asset Browser. Its public functions and macros are still available everywhere in your code though.
+Unlike `.yymps` local packages, prefabs are only referenced and not copied, so Dresser's scripts won't appear in your **Asset Browser**.
 
-:::info
+:::info Limited Editor Support
 GameMaker's code editors and Feather [don't currently recognize](https://github.com/tabularelf/Libraries-and-the-state-of-prefabs#known-issues) functions and macros that come from prefabs, so there's no syntax highlighting or autocomplete for them. Your code will still compile and run though.
 :::
 
@@ -43,15 +43,13 @@ GameMaker's code editors and Feather [don't currently recognize](https://github.
 
 Turn off **Automatically remove unused assets when compiling** in your **Game Options**.
 
-:::warning
 With this option on, GameMaker removes sprites that aren't directly mentioned in your project. Dresser finds sprites by name, which doesn't count, so they'd get removed and Dresser couldn't find them.
-:::
 
 ---
 
 ### Updating
 
-1. Right-click Dresser in the Prefab Library and select **Show in Package Manager**, then install the new version.
+1. Right-click **Dresser** in the **Prefab Library** and select **Show in Package Manager**, then install the new version.
 2. Right-click it again and select **Upgrade Prefab Collection** to move your project to that version.
 
 Check the [release notes](https://github.com/glebtsereteli/Dresser/releases) first, especially for [major versions](/home/faq#how-is-dresser-versioned). Unlike `.yymps` local packages, there's nothing to back up, since your :Setup: calls and :Config: overrides live in your project.
@@ -72,14 +70,14 @@ We'll walk through both of these setups in every step below, so follow the one t
 
 Dresser needs a callback function that builds a sprite name from an :Entity:, a :State: and (if your character has :Directions:) a :Direction:. You provide it once at game start, and Dresser uses it to work out the name of every sprite it looks up.
 
-Any naming convention works, whatever your asset prefix (like `spr`, `s` or none) or casing style (`camelCase`, `snake_case`, `PascalCase`), as long as the function returns the sprite name as a :String:.
+Any asset prefix (`spr`, `s` or none) and casing (`camelCase`, `snake_case`, `PascalCase`) will work, as long as the function returns the sprite name as a string.
 
 :::tip
 A good place to call these setup functions is a script asset, since code outside of functions in a script runs at the very start of the game, before the first room is loaded.
 :::
 
 ::::info State Only
-Call :DresserSetFormat(): with a function that takes `entity` and `state` :Strings::
+Call :DresserSetFormat(): with a function that takes `entity` and `state` strings:
 
 :::code-group
 ```gml [camelCase]
@@ -106,7 +104,7 @@ DresserSetFormat(function(_entity, _state) { // [!code highlight]
 ::::
 
 ::::info State + Direction
-Call :DresserSetFormatDir(): with a function that takes `entity`, `state` and `dir` :Strings:. Then set the names of your :Directions:, in counterclockwise order:
+Call :DresserSetFormatDir(): with a function that takes `entity`, `state` and `dir` strings. Then set the names of your :Directions:, in counterclockwise order:
 
 :::code-group
 ```gml [4 Directions]
@@ -152,7 +150,7 @@ Shown when :DRESSER_LOG_ENABLED: is `true` (default):
 
 Create a Dresser with an :Entity: name and the list of its :States:, then call `.Build()` to parse and store sprites for all :States: (and :Directions: if you have them).
 
-:States: must be :Strings:, matching the :State: part of your sprite names. This lets you pass the list straight from your state machine (like [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states) from [SnowState](https://github.com/sohomsahaun/SnowState)).
+:States: must be strings, matching the :State: part of your sprite names. This lets you pass the list straight from your state machine (like [.get_states()](https://github.com/sohomsahaun/SnowState/wiki/SnowState#get_states) from [SnowState](https://github.com/sohomsahaun/SnowState)).
 
 Dressers are cached per :Entity:, so it's safe to build one in every instance's Create event.
 

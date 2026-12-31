@@ -68,10 +68,11 @@ function DresserSetFormatDir(_callback) {
 }
 
 /// Sets the direction names used for `Dresser4Dir()`. Call once at game start, before building sprites.
-/// Names are passed to the `DresserSetFormatDir()` callback and must be unique.
+/// Names are passed to the `DresserSetFormatDir()` callback. For mirroring, repeat a name to reuse its sprites for the opposite direction, then mirror them when drawing.
 /// - - -
 /// Common options, in index order:
 /// - Compass short: `E`, `N`, `W`, `S`
+/// - Compass short, mirrored: `E`, `N`, `E`, `S` (`E` reused)
 /// - Compass long: `East`, `North`, `West`, `South`
 /// - Directional: `Right`, `Up`, `Left`, `Down`
 /// 
@@ -90,10 +91,11 @@ function DresserSet4DirNames(_names) {
 }
 
 /// Sets the direction names used for `Dresser8Dir()`. Call once at game start, before building sprites.
-/// Names are passed to the `DresserSetFormatDir()` callback and must be unique.
+/// Names are passed to the `DresserSetFormatDir()` callback. For mirroring, repeat a name to reuse its sprites for the opposite direction, then mirror them when drawing.
 /// - - -
 /// Common options, in index order:
 /// - Compass short: `E`, `NE`, `N`, `NW`, `W`, `SW`, `S`, `SE`
+/// - Compass short, mirrored: `E`, `NE`, `N`, `NE`, `E`, `SE`, `S`, `SE` (`NE`, `E` and `SE` reused)
 /// - Compass long: `East`, `NorthEast`, `North`, `NorthWest`, `West`, `SouthWest`, `South`, `SouthEast`
 /// - Directional: `Right`, `UpRight`, `Up`, `UpLeft`, `Left`, `DownLeft`, `Down`, `DownRight`
 /// 

@@ -2,15 +2,17 @@
 
 This page covers the `Dresser4Dir` and `Dresser8Dir` constructors and their methods.
 
+> See this in action in the **4-Directional** and **8-Directional** [demos](https://github.com/glebtsereteli/Dresser/releases/latest/).
+
 ## Overview
 
 A directional Dresser stores one sprite for each :State: + :Direction: pair. It's made for characters with separate sprites for each facing, like in top-down games. The two work the same way and only differ in how many :Directions: they have.
 
 Create one with [Dresser4Dir()](#constructors) or [Dresser8Dir()](#constructors), then call [.Build()](#build) to find its sprites. Get sprites during gameplay with [.Get()](#get) or [.GetFromAngle()](#getfromangle), or all of them at once with [.GetAll()](#getall).
 
-ℹ️ See this in action in the **4-Directional** and **8-Directional** [demos](https://github.com/glebtsereteli/Dresser/releases/latest/).
+ℹ️ If your art only covers the right side, you can [Mirror](#mirroring) it to the left.
 
-## `Dresser4Dir()` / `Dresser8Dir()` {#constructors}
+## `Dresser4Dir()` & `Dresser8Dir()` {#constructors}
 
 > `new Dresser4Dir(entity, states)` ➜ :Struct:.:Dresser4Dir:
 >
@@ -193,7 +195,7 @@ sprite_index = sprites.GetFromAngle(state, angle); // [!code highlight]
 
 > `dresser.GetAll()` ➜ :Struct: of :Array: of :Asset.GMSprite:
 
-Returns a cloned :Struct: of all sprites keyed by :State:. Each :State: holds an :Array: of sprites in :Direction: index order.
+Returns a cloned struct of all sprites keyed by :State:. Each :State: holds an array of sprites in :Direction: index order.
 
 :::code-group
 ```gml [4 Directions]
@@ -245,3 +247,32 @@ struct_foreach(_sprites, function(_state, _dirSprites) {
 :::
 
 ⚠️ Call [.Build()](#build) before fetching sprites.
+
+## Mirroring
+
+Your art doesn't need to cover all 4 or 8 :Directions:. You can draw 3 instead of 4, or 5 instead of 8: just up, down and the ones facing right. The left side then uses the right-facing sprites mirrored horizontally (`sprPlayerRunRight` covers running left, etc).
+
+To set this up, repeat the right-facing names for the left side in :DresserSet4DirNames(): or :DresserSet8DirNames():, then mirror those sprites when drawing.
+
+:::code-group
+```gml [4 Directions]
+// Script asset. Uses the Right sprites for Left
+DresserSet4DirNames(["Right", "Up", "Right", "Down"]); // [!code highlight]
+
+// Draw event. Mirrors the player when facing left
+var _xScale = (dir == DRESSER_4DIR_LEFT) ? -1 : 1; // [!code highlight]
+draw_sprite_ext(sprite_index, image_index, x, y, _xScale, 1, 0, c_white, 1);
+```
+
+```gml [8 Directions]
+// Script asset. Uses the NE, E and SE sprites for NW, W and SW
+DresserSet8DirNames(["E", "NE", "N", "NE", "E", "SE", "S", "SE"]); // [!code highlight]
+
+// Draw event. Mirrors the player when facing NW, W or SW
+var _facingLeft = ((dir >= DRESSER_8DIR_NORTH_WEST) and (dir <= DRESSER_8DIR_SOUTH_WEST)); // [!code highlight]
+var _xScale = _facingLeft ? -1 : 1;
+draw_sprite_ext(sprite_index, image_index, x, y, _xScale, 1, 0, c_white, 1);
+```
+:::
+
+⚠️ :Direction: names are global, so this applies to every Dresser of the same type.

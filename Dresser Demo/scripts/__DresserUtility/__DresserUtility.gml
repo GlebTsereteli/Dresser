@@ -25,9 +25,9 @@ function __DresserValidateFormat(_result, _caller) {
 
 /// @ignore
 function __DresserValidateDirNames(_names, _count, _caller) {
-	var _valid = (is_array(_names) and (array_length(_names) == _count) and array_all(_names, is_string) and (array_length(array_unique(_names)) == _count));
+	var _valid = (is_array(_names) and (array_length(_names) == _count) and array_all(_names, is_string));
 	if (not _valid) {
-		__DresserErrorExpected(_caller, $"an array of {_count} unique string direction names", _names);
+		__DresserErrorExpected(_caller, $"an array of {_count} string direction names", _names);
 	}
 }
 

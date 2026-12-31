@@ -1,6 +1,10 @@
 # Direction Macros
 
-This page covers the macros that name :Direction: indices for :Dresser4Dir: and :Dresser8Dir:. Pass them to `.Get()` to pick a :Direction: by name.
+This page covers the macros that name :Direction: indices for :Dresser4Dir: and :Dresser8Dir:.
+
+## Overview
+
+Pass these macros to `.Get()` to pick a :Direction: by name.
 
 Usually you'd calculate the :Direction: from the movement angle, or let :.GetFromAngle(): do it for you. Use these macros to set default :Directions:, or for any other custom logic that isn't tied to regular angle-to-direction calculations.
 

@@ -2,13 +2,13 @@
 
 This page covers the `Dresser` constructor and its methods.
 
+> See this in action in the **Platformer** and **Overhead** [demos](https://github.com/glebtsereteli/Dresser/releases/latest/).
+
 ## Overview
 
 A Dresser stores one sprite per :State:. It's made for characters whose sprites don't depend on a :Direction:, like in platformers or overhead shooters.
 
 Create one with [Dresser()](#constructor), then call [.Build()](#build) to find its sprites. Get sprites during gameplay with [.Get()](#get), or all of them at once with [.GetAll()](#getall).
-
-ℹ️ See this in action in the **Platformer** and **Overhead** [demos](https://github.com/glebtsereteli/Dresser/releases/latest/).
 
 ## `Dresser()` {#constructor}
 
@@ -126,7 +126,7 @@ image_index = 0;
 
 > `dresser.GetAll()` ➜ :Struct: of :Asset.GMSprite:
 
-Returns a cloned :Struct: of all sprites keyed by :State:.
+Returns a cloned struct of all sprites keyed by :State:.
 
 :::code-group
 ```gml [Returned Struct]
