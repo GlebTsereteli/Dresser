@@ -9,7 +9,7 @@ Override a macro anywhere in your project to change it:
 :::code-group
 ```gml [Script Asset]
 // Turns off Dresser's regular log messages
-#macro ::Dresser::DRESSER_LOG_ENABLED false // [!code highlight]
+#macro ::com.GlebTsereteli.Dresser::DRESSER_LOG_ENABLED false // [!code highlight]
 ```
 :::
 
