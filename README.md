@@ -1,6 +1,6 @@
 <h1 align="center">Dresser v1.0.0</h1>
 <p align="center">
-  Sprite logistics for <a href="https://releases.gamemaker.io/release-notes/2026/1"> GameMaker LTS 2026.1.1</a>
+  Sprite logistics for <a href="https://releases.gamemaker.io/release-notes/2026/1">GameMaker LTS 2026.1.1</a>
 </p>
 
 <br/>

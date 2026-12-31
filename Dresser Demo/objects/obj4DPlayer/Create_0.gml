@@ -1,7 +1,7 @@
 EVENT_METHODS;
 EVENT_FSM;
 
-// @DRESSER: 4-directional definition. Resolves spr4DPlayer<State><Dir> sprites for every state + direction combination, e.g. spr4DPlayer<Run><Left>
+// @DRESSER: 4-directional Dresser. Resolves spr4DPlayer<State><Dir> sprites for every state + direction pair, e.g. spr4DPlayer<Run><Left>
 // Missing sprites are replaced with spr4DPlayerFallback
 sprites = new Dresser4Dir("4DPlayer", fsm.GetNames()).Fallback(spr4DPlayerFallback).Build();
 

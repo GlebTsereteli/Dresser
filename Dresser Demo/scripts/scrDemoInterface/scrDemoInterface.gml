@@ -84,11 +84,11 @@ function Demo(_name, _config) constructor {
 		});
 	};
 }
-function DemoReadout(_name, _object, _spriteW, _getCall) constructor {
+function DemoReadout(_name, _object, _getCall, _cropSize = undefined) constructor {
 	name = _name;
 	object = _object;
-	spriteW = _spriteW;
 	GetCall = _getCall;
+	cropSize = _cropSize;
 	
 	call = "";
 	sprite = {
@@ -98,38 +98,53 @@ function DemoReadout(_name, _object, _spriteW, _getCall) constructor {
 	};
 	
 	static InitDbg = function() {
+		static _size = 120;
+		
 		dbg_text_separator(name);
 		dbg_watch(ref_create(self, "call"), "Call");
 		dbg_watch(ref_create(sprite, "text"), "Sprite");
 		
-		dbg_sprite_button(Noop, ref_create(sprite, "index"), ref_create(sprite, "frame"), spriteW);
+		dbg_sprite_button(Noop, ref_create(sprite, "index"), ref_create(sprite, "frame"), _size, _size);
 	};
 	static Update = function() {
-		static _GetPreview = function(_sprite) {
+		static _GetPreview = function(_sprite, _cropSize) {
 			static _cache = {};
-			static _color = #22436B;
 			
 			var _key = sprite_get_name(_sprite);
 			var _preview = _cache[$ _key];
 			if (_preview != undefined) return _preview;
 			
+			var _left = 0;
+			var _top = 0;
 			var _w = sprite_get_width(_sprite);
 			var _h = sprite_get_height(_sprite);
-			var _x = sprite_get_xoffset(_sprite);
-			var _y = sprite_get_yoffset(_sprite);
-			var _surf = surface_create(_w, _h);
+			var _size = max(_w, _h);
+			
+			// Crop
+			if (_cropSize != undefined) {
+				_left = sprite_get_bbox_left(_sprite);
+				_top = sprite_get_bbox_top(_sprite);
+				_w = sprite_get_bbox_right(_sprite) - _left + 1;
+				_h = sprite_get_bbox_bottom(_sprite) - _top + 1;
+				_size = max(_w, _h, _cropSize);
+			}
+			
+			// Center on a square canvas
+			var _x = floor((_size - _w) / 2) - _left + sprite_get_xoffset(_sprite);
+			var _y = floor((_size - _h) / 2) - _top + sprite_get_yoffset(_sprite);
+			var _surf = surface_create(_size, _size);
 			
 			for (var _i = 0; _i < sprite_get_number(_sprite); _i++) {
 				surface_set_target(_surf);
-				draw_clear(_color);
+				draw_clear(#22436B);
 				draw_sprite(_sprite, _i, _x, _y);
 				surface_reset_target();
 				
 				if (_i == 0) {
-					_preview = sprite_create_from_surface(_surf, 0, 0, _w, _h, false, false, 0, 0);
+					_preview = sprite_create_from_surface(_surf, 0, 0, _size, _size, false, false, 0, 0);
 				}
 				else {
-					sprite_add_from_surface(_preview, _surf, 0, 0, _w, _h, false, false);
+					sprite_add_from_surface(_preview, _surf, 0, 0, _size, _size, false, false);
 				}
 			}
 			
@@ -145,7 +160,7 @@ function DemoReadout(_name, _object, _spriteW, _getCall) constructor {
 		
 		var _sprite = object.sprite_index;
 		var _frame = floor(object.image_index);
-		sprite.index = _GetPreview(_sprite);
+		sprite.index = _GetPreview(_sprite, cropSize);
 		sprite.frame = _frame;
 		sprite.text = $"{sprite_get_name(_sprite)} ({_frame + 1}/{object.image_number})";
 	};

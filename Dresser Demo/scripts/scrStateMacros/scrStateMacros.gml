@@ -2,6 +2,7 @@
 // Shared
 #macro STATE_IDLE "Idle"
 #macro STATE_RUN "Run"
+#macro STATE_WALK "Walk"
 
 // Platformer
 #macro STATE_JUMP "Jump"
@@ -15,9 +16,6 @@
 // 4-Directional
 #macro STATE_ATTACK_1 "Attack1"
 #macro STATE_ATTACK_2 "Attack2"
-
-// 8-Directional
-#macro STATE_WALK "Walk"
 
 // Overhead
 #macro STATE_MOVE "Move"

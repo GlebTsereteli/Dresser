@@ -3,8 +3,7 @@
 
 - Made In: GameMaker **LTS 2026.1.1** (IDE **v2026.1.1.34**, Runtime **v2026.1.1.30**)
 - Release Date: **2026.12.31**
-- GitHub: https://github.com/glebtsereteli/Dresser
-- Documentation: https://glebtsereteli.github.io/Dresser
+- Links: [GitHub](https://github.com/glebtsereteli/Dresser) | [Documentation](https://glebtsereteli.github.io/Dresser)
 
 ## Overview
 
@@ -12,7 +11,7 @@ Welcome to the Dresser demo!
 
 It has 4 playable characters in different perspectives. Each comes with movement and a state machine, with Dresser picking the sprites. The code covers setting up a naming convention, building a Dresser for each character, and switching sprites when the State or Direction changes.
 
-The DBG panel on the left lets you pick an example and shows its description and controls. Below that is a live view of the current `.Get()` call and the sprite it returns.
+The DBG panel on the left lets you pick an example and shows its description and controls. Below that is a live view of the current Dresser call and the sprite it returns.
 - **Left/Right arrows**: switch between examples.
 - **Tab**: toggle the panel.
 

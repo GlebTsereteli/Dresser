@@ -24,6 +24,6 @@ Update = function() {
 	image_speed = owner.IsMovingBackward() ? -1 : 1;
 };
 UpdateSprite = function() {
-	// @DRESSER: Get the legs sprite for the computed state
+	// @DRESSER: Get the sprite for the current state
 	sprite_index = sprites.Get(state);
 };

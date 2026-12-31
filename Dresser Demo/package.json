@@ -9,7 +9,7 @@
     "cookbook-7"
   ],
   "author": "Gleb Tsereteli",
-  "license": "C:\\Users\\glebt\\Documents\\Gamedev\\GameMaker\\Libraries\\Dresser\\Dresser\\Dresser Demo\\datafiles\\Dresser License.txt",
+  "license": "MIT License",
   "gm": {
     "destination": "glebtsereteli/dresser",
     "icon": {

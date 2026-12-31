@@ -8,7 +8,7 @@ function DemoInit() {
 		return $"spr{_entity}{_state}";
 	});
 	
-	// @DRESSER: Sprite name format for Dresser4Dir and Dresser8Dir, e.g. spr8DPlayerRunNE
+	// @DRESSER: Sprite name format for Dresser4Dir and Dresser8Dir, e.g. spr8DPlayerWalkNE
 	DresserSetFormatDir(function(_entity, _state, _dir) {
 		return $"spr{_entity}{_state}{_dir}";
 	});
